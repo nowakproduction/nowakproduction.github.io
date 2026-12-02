@@ -7,8 +7,8 @@ Public pages of the apps: guides, privacy policies, terms. Served by GitHub Page
   The app opens `https://nowakproduction.github.io/multimonitor/` (`websiteUrl` in the app's
   `app-identity.json`); a new product name means a new folder here and a new `websiteUrl` there.
 - `multimonitor/newsletter/` — newsletter sign-up (EN/PL/DE/ES on one page, `assets/lang.js` shows one); the form posts
-  to Kit (form and tag IDs in the HTML are public), which redirects to `thanks/` and, after the confirmation
-  link, to `confirmed/`. Handwritten, not generated.
+  to Kit (form and tag IDs in the HTML are public), which adds the subscriber at once (no confirmation e-mail) and
+  redirects to `confirmed/`. Handwritten, not generated.
 - `monitorapp/` — redirects from the working name (until 2026-11-10).
 
 Fonts: Geist (SIL OFL 1.1, `multimonitor/assets/fonts/OFL.txt`).
