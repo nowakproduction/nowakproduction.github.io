@@ -21,7 +21,7 @@ header.top nav a:hover, header.top nav a[aria-current] { color: var(--ink); }
 h1 { font-size: 34px; line-height: 1.15; font-weight: 600; margin: 24px 0 8px; letter-spacing: -0.01em; }
 h2 { font-size: 24px; font-weight: 600; margin: 48px 0 12px; }
 h3 { font-size: 18px; font-weight: 600; margin: 24px 0 6px; }
-p, li { color: var(--ink-muted); }
+p, li { color: var(--ink-muted); overflow-wrap: break-word; }
 p strong, li strong { color: var(--ink); font-weight: 500; }
 .lead { font-size: 19px; }
 .card { background: var(--surface-raised); border-radius: var(--radius-lg); overflow: hidden; margin: 16px 0; }
@@ -36,3 +36,19 @@ p strong, li strong { color: var(--ink); font-weight: 500; }
 footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-muted); }
 footer a { color: var(--ink-muted); }
 code { background: var(--surface-high); border-radius: 6px; padding: 1px 6px; font-size: 15px; }
+
+/* Newsletter sign-up form. */
+section.lang[hidden] { display: none; }
+form.signup { background: var(--surface); border-radius: var(--radius-lg); padding: 20px 18px; margin: 24px 0; }
+form.signup .field { display: block; }
+form.signup .field span { display: block; font-size: 15px; color: var(--ink-muted); margin-bottom: 6px; }
+form.signup input[type=email] { width: 100%; font: inherit; color: var(--ink); background: var(--surface-high); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px; min-height: 48px; }
+form.signup input[type=email]:focus { outline: 2px solid var(--connecting); outline-offset: 1px; }
+form.signup fieldset { border: 0; padding: 0; margin: 18px 0 0; }
+form.signup legend { padding: 0; margin-bottom: 4px; font-size: 15px; color: var(--ink-muted); }
+form.signup .check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; color: var(--ink); cursor: pointer; }
+form.signup .check input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: var(--live); }
+form.signup .consent { margin-top: 12px; font-size: 15px; color: var(--ink-muted); }
+form.signup button { margin-top: 16px; width: 100%; min-height: 48px; font: 600 17px/1 Geist, -apple-system, system-ui, sans-serif; color: var(--bg); background: var(--ink); border: 0; border-radius: var(--radius-md); cursor: pointer; }
+form.signup button:hover { background: var(--ink-muted); }
+form.signup .fine { font-size: 13px; line-height: 1.5; margin: 16px 0 0; }
