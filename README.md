@@ -9,6 +9,8 @@ Public pages of the apps: guides, privacy policies, terms. Served by GitHub Page
 - `multimonitor/newsletter/` — newsletter sign-up (EN/PL/DE/ES on one page, `assets/lang.js` shows one); the form posts
   to Kit (form and tag IDs in the HTML are public), which adds the subscriber at once (no confirmation e-mail) and
   redirects to `confirmed/`. Handwritten, not generated.
+- `multimonitor/app/` — MultiMonitor landing page (handwritten, one `index.html` + `img/` in AVIF/WebP). The guides link to it
+  from the top menu. Not generated: edit it directly.
 - `monitorapp/` — redirects from the working name (until 2026-11-10).
 
 Fonts: Geist (SIL OFL 1.1, `multimonitor/assets/fonts/OFL.txt`).

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MultiMonitor — every camera, every light, one screen</title>
+<meta name="description" content="Wireless monitor for several cameras on iPhone and iPad. Live view, REC all, image tools, lighting control and audio levels for Lumix, Sony and iPhone.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="MultiMonitor — every camera, every light, one screen">
+<meta property="og:description" content="Live view, REC all, lights and sound for your cameras, on iPhone and iPad.">
+<meta property="og:image" content="https://nowakproduction.github.io/multimonitor/app/img/og.jpg">
+<meta property="og:url" content="https://nowakproduction.github.io/multimonitor/app/">
+<link rel="canonical" href="https://nowakproduction.github.io/multimonitor/app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/ipad-grid-800.avif 800w, img/ipad-grid-1400.avif 1400w, img/ipad-grid-2000.avif 2000w" imagesizes="(min-width: 1000px) 640px, 92vw" fetchpriority="high">
+<style>
+:root{--bg:#0a0a0a;--text:#f5f5f5;--muted:#a3a3a3;--line:#2a2a2a;--card:rgba(20,20,20,.95);--accent:#7c8bff;--accent2:#98a4ff;--rec:#ff5a4f;--ok:#4bd67e;--warn:#ffb340;--gold:#ffc76a;--frame:#1c1c1f;--frameline:#3a3a3f;
+--font:Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--wrap:1160px;--pad:clamp(20px,5vw,40px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono)}
+.accent{color:var(--accent)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.72);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.03em}
+.brand svg{width:33px;height:22px}
+.brand b{font-weight:600}.brand span span{color:var(--muted)}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+@media (max-width:760px){.navlinks .hide-m{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:-.01em;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--text);color:#0a0a0a}
+.btn-primary:hover{background:#fff}
+.btn-ghost{border:1px solid rgba(255,255,255,.16);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn svg{width:18px;height:18px;margin:0 -4px 0 -3px}
+.btn-sm{height:38px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 700px at 100% 0%,rgba(124,139,255,.34),transparent 70%),radial-gradient(800px 650px at 0% 100%,rgba(64,92,255,.30),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,64px);align-items:center}
+@media (min-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--muted);padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.03)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px 2px rgba(255,90,79,.6)}
+h1{font-size:clamp(44px,6.4vw,78px);line-height:1;letter-spacing:-.045em;font-weight:700;margin:0 0 20px}
+.lead{font-size:clamp(17px,2vw,20px);color:#d4d4d4;max-width:34ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.works{margin:36px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:14px}
+.works div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.works dt{width:72px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.works dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:clamp(18px,2vw,21px);font-weight:600;letter-spacing:-.02em}
+.works dd i{width:4px;height:4px;border-radius:50%;background:#3a3a3f}
+@media (max-width:640px){.works div{flex-direction:column;align-items:flex-start;gap:6px}.hero-visual{margin-top:16px}}
+
+/* device frames */
+.ipad{position:relative;padding:clamp(8px,1.2vw,14px);border-radius:clamp(22px,3vw,36px);background:var(--frame);box-shadow:0 0 0 1.5px var(--frameline),0 40px 90px rgba(0,0,0,.6)}
+.ipad img{border-radius:clamp(14px,2vw,24px);width:100%}
+.phone{position:relative;padding:9px;border-radius:44px;background:var(--frame);box-shadow:0 0 0 1.5px var(--frameline),0 30px 70px rgba(0,0,0,.55);max-width:300px;margin:0 auto}
+.phone img{border-radius:36px;width:100%}
+@media (max-width:640px){.phone{max-width:250px;border-radius:38px;padding:8px}.phone img{border-radius:31px}}
+
+/* floating cards (design-system card) */
+.card{background:var(--card);border:1px solid rgba(255,255,255,.15);border-radius:20px;box-shadow:0 16px 44px rgba(0,0,0,.55),0 0 22px 3px rgba(0,0,0,.25);padding:16px 18px}
+.card .t{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1}
+.card .v{font-family:var(--mono);font-weight:600;font-size:14px;color:#e4e4e7;margin-top:10px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.rec{background:var(--rec);box-shadow:0 0 12px 3px rgba(255,90,79,.55)}
+.dot.gold{background:var(--gold);box-shadow:0 0 14px 4px rgba(255,199,106,.55)}
+.bars{display:inline-flex;align-items:flex-end;gap:3px;height:14px}.bars b{width:4px;border-radius:2px;background:var(--ok)}
+.slider{position:relative;height:8px;border-radius:4px;margin-top:12px;background:linear-gradient(90deg,#ff9a3c,#ffe2b8,#cfe0ff,#8fb1ff)}
+.slider i{position:absolute;left:24%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.lv{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-top:8px}
+.lv b{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--ok) 80%,var(--warn))}
+.timer{font-family:var(--mono);font-weight:600;font-size:14px;color:var(--rec)}
+
+.hero-visual{position:relative}
+.float{position:absolute;width:clamp(150px,17vw,200px)}
+.f1{left:-4%;bottom:-8%}
+.f2{right:-3%;top:-9%}
+.f3{right:6%;bottom:-12%}
+@media (max-width:640px){.float{width:138px;padding:12px 13px;border-radius:16px}.float .t{font-size:15px}.f1{left:-2%;bottom:-14%}.f2{right:-2%;top:-14%}.f3{display:none}}
+
+/* brands */
+.brands{border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:26px 0}
+.brands .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:center;align-items:center;font-size:15px;color:var(--muted)}
+.brands b{color:var(--text);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brands .sep{display:inline-block;width:1px;height:16px;background:#3a3a3f;margin:0 10px;vertical-align:-3px}
+.brands .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-right:12px}
+
+/* sections */
+section{position:relative;overflow-x:clip}
+.sec{padding:clamp(64px,10vw,120px) 0}
+.sec-head{max-width:680px;margin:0 auto clamp(36px,5vw,56px);text-align:center}
+h2{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0 0 16px}
+.sec-head p{color:#d4d4d4;font-size:clamp(16px,1.8vw,19px);margin:0}
+
+.feature{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(40px,6vw,72px) 0}
+@media (min-width:720px){.feature{grid-template-columns:1fr 1fr}.feature.rev .media{order:2}}
+.feature .media{position:relative}
+.feature .media::before{content:"";position:absolute;inset:-12% -8%;z-index:-1;filter:blur(10px)}
+.glow-violet::before{background:radial-gradient(closest-side,rgba(124,139,255,.32),transparent)}
+.glow-gold::before{background:radial-gradient(closest-side,rgba(242,193,78,.22),transparent)}
+.glow-green::before{background:radial-gradient(closest-side,rgba(75,214,126,.20),transparent)}
+.glow-red::before{background:radial-gradient(closest-side,rgba(212,42,32,.26),transparent)}
+.glow-blue::before{background:radial-gradient(closest-side,rgba(64,92,255,.32),transparent)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.feature h3{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 16px}
+.feature p{color:#d4d4d4;font-size:17px;margin:0 0 20px;max-width:46ch}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.list li{position:relative;padding-left:18px;color:#d4d4d4;font-size:16px}
+.list li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* callout */
+.callout{display:flex;gap:16px;align-items:flex-start;margin-top:28px;padding:20px 22px;border-radius:22px;background:linear-gradient(135deg,rgba(75,214,126,.14),rgba(75,214,126,.04));border:1px solid rgba(75,214,126,.45);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.callout-ic{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(75,214,126,.14);border:1px solid rgba(75,214,126,.35);display:grid;place-items:center}
+.callout-ic svg{width:24px;height:24px}
+.callout b{display:block;font-size:clamp(18px,2vw,21px);letter-spacing:-.02em;line-height:1.2}
+.callout span{display:block;color:#d4d4d4;font-size:15px;margin-top:6px}
+.setups{padding-top:0}
+
+/* tools grid */
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.tools{grid-template-columns:repeat(4,1fr);gap:16px}}
+.tool{background:#141414;border:1px solid var(--line);border-radius:20px;padding:20px}
+.tool .ic{width:36px;height:36px;border-radius:10px;background:#1c1c1f;border:1px solid #2f2f33;display:grid;place-items:center;margin-bottom:14px}
+.tool .ic svg{width:20px;height:20px}
+.tool b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.tool span{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* gallery */
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--pad) 24px;margin:0 auto;max-width:1400px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{display:none}
+.gallery picture{flex:none;width:min(62vw,260px);scroll-snap-align:center}
+.gallery img{border-radius:22px;border:1px solid var(--line)}
+.gallery>:first-child{margin-left:auto}.gallery>:last-child{margin-right:auto}
+
+/* set cards */
+.trio{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:760px){.trio{grid-template-columns:repeat(3,1fr);gap:18px}}
+.set{background:#141414;border:1px solid var(--line);border-radius:24px;padding:26px}
+.set b{display:block;font-size:20px;letter-spacing:-.02em;margin:14px 0 6px}
+.set span{color:var(--muted);font-size:15px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr;gap:16px;max-width:860px;margin:0 auto}
+@media (min-width:760px){.plans{grid-template-columns:1fr 1fr}}
+.plan{border-radius:28px;padding:30px;background:#141414;border:1px solid var(--line)}
+.plan.pro{background:radial-gradient(500px 380px at 100% 0%,rgba(124,139,255,.30),transparent 70%),radial-gradient(500px 380px at 0% 100%,rgba(64,92,255,.26),transparent 70%),#121218;border-color:rgba(124,139,255,.45)}
+.plan h3{font-size:28px;letter-spacing:-.03em;margin:0 0 4px}
+.plan .sub{color:var(--muted);font-size:15px;margin:0 0 22px}
+
+/* final cta */
+.final{text-align:center;padding:clamp(72px,10vw,130px) 0;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 500px at 50% 100%,rgba(124,139,255,.30),transparent 70%)}
+.final .cta{justify-content:center}
+.final svg.mark{width:84px;height:56px;margin:0 auto 26px}
+
+footer{border-top:1px solid rgba(255,255,255,.06);padding:32px 0 calc(32px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a:hover{color:var(--text)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="18 29 63 42"><mask id="ko" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="75" cy="50" r="9" fill="#000"/></mask><g mask="url(#ko)"><rect x="19" y="30" width="26" height="18" rx="3" fill="#7c8bff"/><rect x="49" y="30" width="26" height="18" rx="3" fill="#2f2f33"/><rect x="19" y="52" width="26" height="18" rx="3" fill="#2f2f33"/><rect x="49" y="52" width="26" height="18" rx="3" fill="#2f2f33"/></g><circle cx="75" cy="50" r="5" fill="#ff5a4f"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.79.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.5ZM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MultiMonitor home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Multi</b><span>Monitor</span></span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a class="hide-m" href="#cameras">Cameras</a>
+      <a class="hide-m" href="#lights">Lights</a>
+      <a class="hide-m" href="#sound">Sound</a>
+      <a class="hide-m" href="#setups">Setups</a>
+      <a class="hide-m" href="#pricing">Pricing</a>
+      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6833035346"><svg aria-hidden="true"><use href="#apple"/></svg>Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Every camera.<br>Every light.<br><span class="accent">One screen.</span></h1>
+      <p class="lead">A wireless director’s monitor on your iPhone and iPad. Watch every angle live, roll them all with one tap, set your lights and record your sound.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6833035346"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a>
+        <a class="btn btn-ghost" href="#cameras">See how it works</a>
+      </div>
+      <dl class="works">
+        <div><dt>Cameras</dt><dd>Lumix<i></i>Sony<i></i>iPhone</dd></div>
+        <div><dt>Lights</dt><dd>Aputure<i></i>Nanlite<i></i>Godox<i></i>Govee</dd></div>
+        <div><dt>Audio</dt><dd>USB-C mics<i></i>RØDE Wireless PRO</dd></div>
+      </dl>
+    </div>
+    <div class="hero-visual">
+      <div class="ipad">
+        <picture>
+          <source type="image/avif" srcset="img/ipad-grid-800.avif 800w, img/ipad-grid-1400.avif 1400w, img/ipad-grid-2000.avif 2000w" sizes="(min-width: 1000px) 640px, 92vw">
+          <source type="image/webp" srcset="img/ipad-grid-800.webp 800w, img/ipad-grid-1400.webp 1400w, img/ipad-grid-2000.webp 2000w" sizes="(min-width: 1000px) 640px, 92vw">
+          <img src="img/ipad-grid-1400.webp" width="2360" height="1640" alt="MultiMonitor on iPad showing four cameras recording at once" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="card float f2"><div class="t"><span class="dot rec"></span>Cameras</div><div class="v">4 × REC <span class="timer">00:12:48</span></div></div>
+      <div class="card float f1"><div class="t"><span class="dot gold"></span>Lights</div><div class="v">3200 K · 75%</div><div class="slider"><i></i></div></div>
+      <div class="card float f3"><div class="t"><span class="bars"><b style="height:7px"></b><b style="height:14px"></b><b style="height:10px"></b></span>Sound</div><div class="lv">L<b style="width:78%"></b></div><div class="lv">R<b style="width:62%"></b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cameras">
+  <div class="wrap">
+    <div class="feature">
+      <div class="media glow-violet">
+        <div class="phone">
+          <picture>
+            <source type="image/avif" srcset="img/iphone-1-360.avif 360w, img/iphone-1-600.avif 600w" sizes="300px">
+            <img src="img/iphone-1-600.webp" srcset="img/iphone-1-360.webp 360w, img/iphone-1-600.webp 600w" sizes="300px" width="1320" height="2868" alt="Camera grid on iPhone with three cameras recording" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div>
+        <span class="kicker"><span class="dot rec"></span>Cameras</span>
+        <h3>Watch every angle live. Roll them all at once.</h3>
+        <p>Connect over the cameras’ own Wi-Fi, your phone’s hotspot or a router, and see every camera in one grid.</p>
+        <ul class="list">
+          <li>REC ALL starts every camera with one tap; hold to stop, so a stray tap never cuts a take.</li>
+          <li>Record state and take time on every tile, with a red frame on cameras that roll.</li>
+          <li>MultiMonitor never stops a recording on its own: if Wi-Fi drops, the cameras keep rolling.</li>
+          <li>Portrait framing for vertical shoots, with tall 9:16 tiles.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature rev" id="lights">
+      <div class="media glow-gold">
+        <div class="phone">
+          <picture>
+            <source type="image/avif" srcset="img/iphone-3-360.avif 360w, img/iphone-3-600.avif 600w" sizes="300px">
+            <img src="img/iphone-3-600.webp" srcset="img/iphone-3-360.webp 360w, img/iphone-3-600.webp 600w" sizes="300px" width="1320" height="2868" alt="Light control with color wheel and brightness slider" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div>
+        <span class="kicker"><span class="dot gold"></span>Lights</span>
+        <h3>Light the scene from the same screen.</h3>
+        <p>Your Bluetooth lights sit right next to the picture, so you see every change on camera as you make it.</p>
+        <ul class="list">
+          <li>Brightness, color temperature, green/magenta and HSI color.</li>
+          <li>Groups and scenes with smooth fades: switch from “Podcast main” to “Break” in one tap.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature" id="sound">
+      <div class="media glow-green">
+        <div class="ipad">
+          <picture>
+            <source type="image/avif" srcset="img/ipad-audio-800.avif 800w, img/ipad-audio-1400.avif 1400w" sizes="(min-width: 720px) 540px, 92vw">
+            <img src="img/ipad-audio-1400.webp" srcset="img/ipad-audio-800.webp 800w, img/ipad-audio-1400.webp 1400w" sizes="(min-width: 720px) 540px, 92vw" width="2752" height="2064" alt="Audio panel with USB-C microphone input, headphone monitoring and level meter" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div>
+        <span class="kicker"><span class="bars"><b style="height:7px"></b><b style="height:14px"></b><b style="height:10px"></b></span>Sound</span>
+        <h3>See it. Hear it. Record it.</h3>
+        <p>Plug a mic into USB-C, like the RØDE Wireless PRO, and record clean audio while you watch the picture.</p>
+        <ul class="list">
+          <li>Record audio from a USB-C input, such as the RØDE Wireless PRO receiver.</li>
+          <li>Live L/R levels from your audio input, right on the monitor.</li>
+          <li>Headphone monitoring, with volume under your thumb.</li>
+          <li>Mark good and bad takes and add markers while you shoot.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature rev">
+      <div class="media glow-blue">
+        <div class="ipad">
+          <picture>
+            <source type="image/avif" srcset="img/ipad-control-800.avif 800w, img/ipad-control-1400.avif 1400w" sizes="(min-width: 860px) 540px, 92vw">
+            <img src="img/ipad-control-1400.webp" srcset="img/ipad-control-800.webp 800w, img/ipad-control-1400.webp 1400w" sizes="(min-width: 860px) 540px, 92vw" width="2752" height="2064" alt="Full-screen camera view with ISO picker and tap to focus" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div>
+        <span class="kicker">Camera control</span>
+        <h3>Adjust every camera without touching it.</h3>
+        <p>Open any camera full screen and change what matters, from across the room.</p>
+        <ul class="list">
+          <li><span class="mono">Aperture · Shutter · ISO · WB</span> per camera.</li>
+          <li>Tap to focus, AF-ON and zoom up to 4× to check focus.</li>
+          <li>Ten Fn buttons you assign yourself.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="media glow-red">
+        <div class="ipad">
+          <picture>
+            <source type="image/avif" srcset="img/ipad-copy-800.avif 800w, img/ipad-copy-1400.avif 1400w" sizes="(min-width: 860px) 540px, 92vw">
+            <img src="img/ipad-copy-1400.webp" srcset="img/ipad-copy-800.webp 800w, img/ipad-copy-1400.webp 1400w" sizes="(min-width: 860px) 540px, 92vw" width="2752" height="2064" alt="Copy settings table showing differences between four cameras" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div>
+        <span class="kicker">Copy settings</span>
+        <h3>Match your cameras in seconds.</h3>
+        <p>Copy exposure from one camera and paste it to the rest. Differences show up in orange before you paste, so nothing changes by surprise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec setups" id="setups">
+  <div class="wrap">
+    <div class="feature rev">
+      <div class="media glow-gold">
+        <div class="phone">
+          <picture>
+            <source type="image/avif" srcset="img/iphone-6-360.avif 360w, img/iphone-6-600.avif 600w" sizes="300px">
+            <img src="img/iphone-6-600.webp" srcset="img/iphone-6-360.webp 360w, img/iphone-6-600.webp 600w" sizes="300px" width="1320" height="2868" alt="Saved setup Weekly Podcast with scenes Podcast main, Podcast intro and Break" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div>
+        <span class="kicker"><span class="dot gold"></span>Setups</span>
+        <h3>Save the whole setup. <span class="accent">Load it in one tap.</span></h3>
+        <p>Every camera setting and every light, saved together as one setup. Come back to the set next week and everything is exactly where you left it.</p>
+        <ul class="list">
+          <li>Scenes inside a setup: switch from “Podcast main” to “Break” and cameras and lights follow.</li>
+          <li>Create a new scene from your current settings in a second.</li>
+          <li>Share the whole setup with your crew as one file.</li>
+        </ul>
+        <div class="callout">
+          <div class="callout-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="#4bd67e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><b>No Bluetooth reset. No re&#8209;pairing.</b><span>Send the setup file to another iPhone or iPad. The lights connect right away, without resetting them or pairing again.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Image tools for <span class="accent">every camera.</span></h2>
+      <p>Judge focus and exposure on all cameras at once, or only the ones you pick.</p>
+    </div>
+    <div class="tools">
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="#7c8bff" stroke-width="2"/><circle cx="10" cy="10" r="1.6" fill="#7c8bff"/></svg></div><b>Focus peaking</b><span>Sharp edges light up.</span></div>
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="3" height="12" rx="1" fill="#4053ff"/><rect x="7" y="4" width="3" height="12" rx="1" fill="#4bd67e"/><rect x="11" y="4" width="3" height="12" rx="1" fill="#ffb340"/><rect x="15" y="4" width="2" height="12" rx="1" fill="#ff5a4f"/></svg></div><b>False color</b><span>Exposure at a glance, with a legend.</span></div>
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><path d="M3 15 15 3M7 17 17 7M3 9 9 3" stroke="#f5f5f5" stroke-width="1.6" stroke-linecap="round"/></svg></div><b>Zebra</b><span>Spot clipped highlights.</span></div>
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><path d="M2 14c2-6 4-6 6-2s4 4 5-3 3-4 5 0" fill="none" stroke="#4bd67e" stroke-width="1.8" stroke-linecap="round"/></svg></div><b>Scopes</b><span>Waveform, RGB parade, vectorscope, histogram.</span></div>
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2" fill="none" stroke="#ffc76a" stroke-width="1.6"/><path d="M3 12l4-3 3 2 3-3 4 3" fill="none" stroke="#ffc76a" stroke-width="1.6"/></svg></div><b>LUTs</b><span>Log to Rec.709 built in, or your own .cube files.</span></div>
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="1.5" fill="none" stroke="#a3a3a3" stroke-width="1.6"/><path d="M8 5v10M12 5v10M3 8.3h14M3 11.7h14" stroke="#a3a3a3" stroke-width=".9"/></svg></div><b>Frame guides</b><span>Aspect masks, safe areas, thirds.</span></div>
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><path d="M6 3h8v14l-4-3-4 3z" fill="none" stroke="#ff5a4f" stroke-width="1.6" stroke-linejoin="round"/></svg></div><b>Markers</b><span>Flag takes while you shoot.</span></div>
+      <div class="tool"><div class="ic"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.5" fill="#7c8bff"/><rect x="11" y="3" width="6" height="6" rx="1.5" fill="#2f2f33"/><rect x="3" y="11" width="6" height="6" rx="1.5" fill="#2f2f33"/><rect x="11" y="11" width="6" height="6" rx="1.5" fill="#2f2f33"/></svg></div><b>Snapshots</b><span>Freeze, save and compare reference frames.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-label="Screenshots">
+  <div class="wrap"><div class="sec-head"><h2>Made for the set.</h2><p>Designed for iPhone and iPad, with large controls you can hit without looking.</p></div></div>
+  <div class="gallery">
+    <picture><source type="image/avif" srcset="img/board-1-400.avif 400w, img/board-1-700.avif 700w" sizes="260px"><img src="img/board-1-400.webp" srcset="img/board-1-400.webp 400w, img/board-1-700.webp 700w" sizes="260px" width="1320" height="2868" alt="Control your cameras, lights and sound from one app" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/avif" srcset="img/board-2-400.avif 400w, img/board-2-700.avif 700w" sizes="260px"><img src="img/board-2-400.webp" srcset="img/board-2-400.webp 400w, img/board-2-700.webp 700w" sizes="260px" width="1320" height="2868" alt="Watch your Lumix, Sony and iPhone cameras live" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/avif" srcset="img/board-3-400.avif 400w, img/board-3-700.avif 700w" sizes="260px"><img src="img/board-3-400.webp" srcset="img/board-3-400.webp 400w, img/board-3-700.webp 700w" sizes="260px" width="1320" height="2868" alt="Control your lights and save the look" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/avif" srcset="img/board-4-400.avif 400w, img/board-4-700.avif 700w" sizes="260px"><img src="img/board-4-400.webp" srcset="img/board-4-400.webp 400w, img/board-4-700.webp 700w" sizes="260px" width="1320" height="2868" alt="See it, hear it, record it" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/avif" srcset="img/board-5-400.avif 400w, img/board-5-700.avif 700w" sizes="260px"><img src="img/board-5-400.webp" srcset="img/board-5-400.webp 400w, img/board-5-700.webp 700w" sizes="260px" width="1320" height="2868" alt="Adjust every camera without touching it" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/avif" srcset="img/board-6-400.avif 400w, img/board-6-700.avif 700w" sizes="260px"><img src="img/board-6-400.webp" srcset="img/board-6-400.webp 400w, img/board-6-700.webp 700w" sizes="260px" width="1320" height="2868" alt="Save scenes for cameras and lights" loading="lazy" decoding="async"></picture>
+    <picture><source type="image/avif" srcset="img/board-7-400.avif 400w, img/board-7-700.avif 700w" sizes="260px"><img src="img/board-7-400.webp" srcset="img/board-7-400.webp 400w, img/board-7-700.webp 700w" sizes="260px" width="1320" height="2868" alt="Match your cameras in seconds" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="wrap" style="margin-top:clamp(32px,5vw,56px)">
+    <div class="trio">
+      <div class="set"><span class="dot" style="background:var(--ok);box-shadow:0 0 12px 3px rgba(75,214,126,.5)"></span><b>No internet needed</b><span>Cameras over local Wi-Fi, lights over Bluetooth. Nothing goes to the cloud.</span></div>
+      <div class="set"><span class="dot rec"></span><b>Never cuts a take</b><span>Lost Wi-Fi or the app in the background? Your cameras keep rolling.</span></div>
+      <div class="set"><span class="dot" style="background:var(--accent);box-shadow:0 0 12px 3px rgba(124,139,255,.5)"></span><b>Dark or Sun theme</b><span>The picture stays the brightest thing on screen, even outdoors. In English, Polish, German and Spanish.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Start free.</h2><p>Try everything with the built-in demo cameras, no gear needed.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="sub">For a single camera setup.</p>
+        <ul class="list"><li>One camera and one light</li><li>Every image tool</li><li>Demo cameras to try it all</li></ul>
+      </div>
+      <div class="plan pro">
+        <h3>MultiMonitor <span class="accent">Pro</span></h3>
+        <p class="sub">For multi-camera shoots.</p>
+        <ul class="list"><li>Several cameras and lights at once</li><li>REC ALL across every camera</li><li>Scenes for cameras and lights</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+    <h2>Every camera. <span class="accent">One screen.</span></h2>
+    <p class="lead" style="margin:0 auto 30px">Get MultiMonitor for iPhone and iPad.</p>
+    <div class="cta"><a class="btn btn-primary" href="https://apps.apple.com/app/id6833035346"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 NowakProduction. MultiMonitor is an independent app, not affiliated with Panasonic, Sony, Blackmagic Design, Aputure, Nanlite, Godox, Govee or RØDE.</span>
+    <span><a href="../">Guide</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="mailto:nowakproduction+multimonitor@gmail.com">Support</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
