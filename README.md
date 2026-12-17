@@ -11,6 +11,12 @@ Public pages of the apps: guides, privacy policies, terms. Served by GitHub Page
   redirects to `confirmed/`. Handwritten, not generated.
 - `multimonitor/app/` — MultiMonitor landing page (handwritten, one `index.html` + `img/` in AVIF/WebP). The guides link to it
   from the top menu. Not generated: edit it directly.
+- `multimonitor/edit/` — page for the shoot log import into DaVinci Resolve and Final Cut Pro (EN; `pl/`, `es/`):
+  three handwritten `index.html` sharing `edit.css` (the landing's tokens and components), illustrations in inline
+  SVG. The landing links to it from the footer. `download/resolve-import-{en,pl,es}.zip` are copied from CameraKit
+  `tools/log_skill/dist/`: to refresh, run `python3 tools/log_skill/scripts/build_download.py` in CameraKit, copy the
+  three ZIPs here and update the sizes (KB) shown on the three pages. The page texts follow
+  `tools/log_skill/download/INSTALL_<LANG>.md` there; keep them in step when the script changes.
 - `monitorapp/` — redirects from the working name (until 2026-11-10).
 
 Fonts: Geist (SIL OFL 1.1, `multimonitor/assets/fonts/OFL.txt`).
