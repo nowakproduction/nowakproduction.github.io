@@ -271,7 +271,7 @@
     if (m.auth === 'always') g.top.push({ kind: 'info', html: 'On the ' + m.name + ' access authentication is always on: you always enter the camera’s user name and password in the app. There is no pairing on this model.' });
 
     if (m.lan === 'builtin' && way === 'router') {
-      g.top.push({ kind: 'info', html: 'LAN cable instead of Wi-Fi: plug the camera into the router, set ' + chain([NET, '[Wired LAN]', '[Wired LAN Connect]', '[On]']) + ' and skip the two [Wi-Fi] steps on the camera.' });
+      g.top.push({ kind: 'info', html: 'LAN cable instead of Wi-Fi: plug the camera into the router, set ' + chain([NET, '[Wired LAN]', '[Wired LAN Connect]', '[On]']) + ' and skip the [Wi-Fi] steps on the camera.' });
     }
 
     var fw = [];
@@ -298,6 +298,9 @@
       st.cam('Open ' + chain([NET, '[Wi-Fi]', '[Access Point Set.]']) + ', select ' + (way === 'hotspot' ? 'your hotspot (the iPhone’s name)' : 'the router’s network') + ', enter the password and select ' + P('[OK]') + '.', {
         sub: (way === 'router' ? 'Or use ' + P('[WPS Push]') + ' and press the WPS button on the router. ' : '') + 'A hidden network goes in through [Manual Setting]. The camera can join networks with WPA3-SAE, WPA2-PSK or no security.'
       });
+      st.cam('Check that the camera has joined: open ' + chain([NET, '[Wi-Fi]', '[Display Wi-Fi Info.]']) + '. An IP address there means it is connected to ' + (way === 'hotspot' ? 'the hotspot' : 'the router') + '.', {
+        sub: 'No IP address? Go back to [Access Point Set.], check the network and the password, and only then go on.' + (m.lan === 'builtin' && way === 'router' ? ' On a LAN cable look in ' + chain([NET, '[Wired LAN]', '[Display Wired LAN Info.]']) + '.' : '')
+      });
     }
     st.cam('Open ' + chain([NET, '[Cnct./Remote Sht.]', '[Remote Shoot Function]', '[Remote Shooting]', '[On]']) + '.');
     if (way === 'direct') {
@@ -305,10 +308,10 @@
         sub: '2.4 or 5 GHz for this network: ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Frequency Band]']) + '. If the iPhone cannot join, try ' + chain([NET, '[Network Option]', '[Wi-Fi Direct Settings]', '[Type2]']) + '.'
       });
     }
-    st.cam('Open ' + chain([NET, '[Network Option]', '[Access Authen. Info]']) + '. Keep the user name and password at hand.', {
-      sub: m.auth === 'always'
+    st.cam('With [Remote Shooting] on, the camera shows a message about access authentication. Select ' + P('[Access Authen. Info]') + ' there and note the ' + B('user name') + ' and ' + B('password') + ': you type them in the app.', {
+      sub: 'No message, or you closed it? The same data is in ' + chain([NET, '[Network Option]', '[Access Authen. Info]']) + '. ' + (m.auth === 'always'
         ? 'You can change the user name and password in [Access Authen. Settings].'
-        : 'Access authentication is on by default. If you turned it off in ' + P('[Network Option] › [Access Authen. Settings] › [Access Authen.]') + ', ' + (way === 'direct' ? 'you do not need them.' : 'open ' + chain(['[Remote Shoot Function]', '[Pairing]']) + ' now instead' + (m.noPairing ? ', or skip pairing with ' + P('[Connect without Pairing] › [Enable]') : '') + '.')
+        : 'Access authentication is on by default. If you turned it off in ' + P('[Network Option] › [Access Authen. Settings] › [Access Authen.]') + ', ' + (way === 'direct' ? 'you do not need them.' : 'open ' + chain(['[Remote Shoot Function]', '[Pairing]']) + ' now instead' + (m.noPairing ? ', or skip pairing with ' + P('[Connect without Pairing] › [Enable]') : '') + '.'))
     });
 
     if (way === 'direct') {
