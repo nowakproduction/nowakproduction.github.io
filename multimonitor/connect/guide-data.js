@@ -180,22 +180,19 @@
     phoneNetwork(st, way);
 
     st.cam('Switch the camera on and open ' + lumixPath(m) + '.', {
-      sub: (m.box ? 'This camera has no screen: show its menu on an external monitor over HDMI or SDI. ' : '') + 'Faster: a Fn button assigned to [Wi-Fi].',
-      ph: [{ title: 'camera screen with [' + m.item + ']' }]
+      sub: (m.box ? 'This camera has no screen: show its menu on an external monitor over HDMI or SDI. ' : '') + 'Faster: a Fn button assigned to [Wi-Fi].'
     });
     if (way === 'direct') {
       st.cam('The camera starts its own Wi-Fi and shows its name (SSID). Keep this screen open.', {
         sub: m.pw.off
           ? 'By default the camera’s network has no password. If ' + P(lumixSetup(m) + ' › [Wi-Fi Password]') + ' is [ON]' + (m.pw.onFrom ? ' (always, from firmware ' + m.pw.onFrom + ')' : '') + ', the camera also shows a password and a QR code.'
-          : 'The camera also shows a password and a QR code. You will type that password on the iPhone.',
-        ph: [{ title: 'camera screen with the network name (SSID)' }]
+          : 'The camera also shows a password and a QR code. You will type that password on the iPhone.'
       });
     } else {
       st.cam('On the waiting screen press ' + P('[' + key + ']') + ', choose ' + P('[Via Network]') + ', then ' + P('[From List]') + ' and ' + (way === 'hotspot' ? 'your hotspot (the iPhone’s name)' : 'the router’s network') + '. Enter the Wi-Fi password.', {
-        sub: 'The camera remembers the network. A hidden network goes in through [Manual Input]. To change it later press [' + key + '] again.',
-        ph: [{ title: 'camera screen: [Via Network] › [From List]' }]
+        sub: 'The camera remembers the network. A hidden network goes in through [Manual Input]. To change it later press [' + key + '] again.'
       });
-      st.cam('Wait until the camera has joined the network and shows that it is waiting for the smartphone.', { ph: [{ title: 'camera screen: waiting for the connection' }] });
+      st.cam('Wait until the camera has joined the network and shows that it is waiting for the smartphone.');
     }
 
     if (way === 'direct') {
@@ -211,8 +208,7 @@
 
     st.cam('The first time, the camera shows the name of the device that wants to connect. Check that it is your iPhone and select ' + P('[Yes]') + '.', {
       sub: 'Meanwhile the app shows ' + M('Confirm on the camera') + '. You have about 90 seconds.',
-      shots: [img.confirmLumix],
-      ph: [{ title: 'connection question on the camera, [Yes]' }]
+      shots: [img.confirmLumix]
     });
 
     st.app('Done. Once connected the app opens the live view. With several cameras tap ' + B('Grid preview') + ' after adding the last one.', { shots: [img.liveLumix] });
@@ -298,26 +294,21 @@
     phoneNetwork(st, way);
 
     if (way !== 'direct') {
-      st.cam('Open ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Connect]', '[On]']) + '.', { ph: [{ title: 'camera screen: [Wi-Fi Connect] [On]' }] });
+      st.cam('Open ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Connect]', '[On]']) + '.');
       st.cam('Open ' + chain([NET, '[Wi-Fi]', '[Access Point Set.]']) + ', select ' + (way === 'hotspot' ? 'your hotspot (the iPhone’s name)' : 'the router’s network') + ', enter the password and select ' + P('[OK]') + '.', {
-        sub: (way === 'router' ? 'Or use ' + P('[WPS Push]') + ' and press the WPS button on the router. ' : '') + 'A hidden network goes in through [Manual Setting]. The camera can join networks with WPA3-SAE, WPA2-PSK or no security.',
-        ph: [{ title: 'camera screen: [Access Point Set.] network list' }]
+        sub: (way === 'router' ? 'Or use ' + P('[WPS Push]') + ' and press the WPS button on the router. ' : '') + 'A hidden network goes in through [Manual Setting]. The camera can join networks with WPA3-SAE, WPA2-PSK or no security.'
       });
     }
-    st.cam('Open ' + chain([NET, '[Cnct./Remote Sht.]', '[Remote Shoot Function]', '[Remote Shooting]', '[On]']) + '.', {
-      ph: [{ title: 'camera screen: [Remote Shooting] [On]' }]
-    });
+    st.cam('Open ' + chain([NET, '[Cnct./Remote Sht.]', '[Remote Shoot Function]', '[Remote Shooting]', '[On]']) + '.');
     if (way === 'direct') {
       st.cam('In the same menu open ' + chain(['[Remote Shoot Function]', '[Wi-Fi Direct Info.]']) + '. The camera shows its network name (SSID) and password.', {
-        sub: '2.4 or 5 GHz for this network: ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Frequency Band]']) + '. If the iPhone cannot join, try ' + chain([NET, '[Network Option]', '[Wi-Fi Direct Settings]', '[Type2]']) + '.',
-        ph: [{ title: 'camera screen: [Wi-Fi Direct Info.] with SSID and password' }]
+        sub: '2.4 or 5 GHz for this network: ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Frequency Band]']) + '. If the iPhone cannot join, try ' + chain([NET, '[Network Option]', '[Wi-Fi Direct Settings]', '[Type2]']) + '.'
       });
     }
     st.cam('Open ' + chain([NET, '[Network Option]', '[Access Authen. Info]']) + '. Keep the user name and password at hand.', {
       sub: m.auth === 'always'
         ? 'You can change the user name and password in [Access Authen. Settings].'
-        : 'Access authentication is on by default. If you turned it off in ' + P('[Network Option] › [Access Authen. Settings] › [Access Authen.]') + ', ' + (way === 'direct' ? 'you do not need them.' : 'open ' + chain(['[Remote Shoot Function]', '[Pairing]']) + ' now instead' + (m.noPairing ? ', or skip pairing with ' + P('[Connect without Pairing] › [Enable]') : '') + '.'),
-      ph: [{ title: 'camera screen: [Access Authen. Info]' }]
+        : 'Access authentication is on by default. If you turned it off in ' + P('[Network Option] › [Access Authen. Settings] › [Access Authen.]') + ', ' + (way === 'direct' ? 'you do not need them.' : 'open ' + chain(['[Remote Shoot Function]', '[Pairing]']) + ' now instead' + (m.noPairing ? ', or skip pairing with ' + P('[Connect without Pairing] › [Enable]') : '') + '.')
     });
 
     if (way === 'direct') {
@@ -337,8 +328,7 @@
     if (m.auth === 'toggle' && way !== 'direct') {
       st.cam('Only with access authentication off: the camera shows this device’s name. Select ' + P('[OK]') + '.', {
         sub: 'The app shows ' + M('Confirm on the camera') + ' meanwhile. Pairing is needed only the first time.',
-        shots: [img.confirmSony],
-        ph: [{ title: 'pairing confirmation on the camera, [OK]' }]
+        shots: [img.confirmSony]
       });
     }
     st.app('Done. Once connected the app opens the live view. With several cameras tap ' + B('Grid preview') + ' after adding the last one.', { shots: [img.liveSony] });
@@ -376,8 +366,7 @@
     phoneNetwork(st, way);
     st.cam('On the camera iPhone join the same network: ' + (way === 'hotspot' ? 'in ' + P('Settings › Wi-Fi') + ' choose the monitoring iPhone’s hotspot.' : P('Settings › Wi-Fi') + ', the router’s network.'));
     st.cam('Open Blackmagic Camera, tap the settings tab and go to ' + P('Settings › Network Access') + '. Turn on ' + P('Enable HTTP Server') + '.', {
-      sub: 'Leave the app open on the camera screen afterwards.',
-      ph: [{ title: 'Blackmagic Camera: Network Access with Enable HTTP Server' }]
+      sub: 'Leave the app open on the camera screen afterwards.'
     });
     st.app('Open MultiMonitor. On ' + B('Cameras') + ' tap ' + B('Add camera') + ', then under ' + B('Camera type') + ' tap ' + B('iPhone') + '.', { shots: [img.empty] });
     localNetworkStep(st);
@@ -407,7 +396,6 @@
     ui: {
       pickModel: 'Choose a model…',
       pickBrandFirst: 'Choose a brand first',
-      placeholder: 'Photo coming',
       faqTitle: 'When something does not work',
       phases: {
         camera: { title: 'On the camera', icon: 'camera' },

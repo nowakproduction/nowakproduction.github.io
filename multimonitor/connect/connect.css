@@ -236,8 +236,6 @@ footer .social svg{width:20px;height:20px}
 .shot .phone{position:relative;padding:7px;border-radius:36px;background:var(--frame);box-shadow:0 0 0 1.5px var(--frameline),0 20px 50px rgba(0,0,0,.5)}
 .shot .phone img{border-radius:30px;width:100%}
 .shot figcaption{margin-top:10px;font-size:13px;text-align:left}
-.ph{width:300px;max-width:100%;aspect-ratio:3/2;border-radius:16px;border:1.5px dashed #4a4a52;background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 12px,transparent 12px 24px);display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:13px}
-.ph b{display:block;color:#d4d4d4;font-size:14px;margin-bottom:4px}
 .callout.info{background:linear-gradient(135deg,rgba(124,139,255,.14),rgba(124,139,255,.04));border-color:rgba(124,139,255,.45)}
 .callout.info .callout-ic{background:rgba(124,139,255,.12);border-color:rgba(124,139,255,.35)}
 .guide .callout{margin:16px 0 0}

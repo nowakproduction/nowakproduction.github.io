@@ -54,13 +54,12 @@
 
   function shotsHtml(s) {
     var h = '';
-    if (s.shots || s.ph) {
+    if (s.shots) {
       h += '<div class="shot">';
-      (s.shots || []).forEach(function (p) {
+      s.shots.forEach(function (p) {
         if (p.card) { h += '<figure class="cardshot"><img src="' + G.imgBase + p.src + '" width="' + p.w + '" height="' + p.h + '" alt="' + p.alt + '" loading="lazy" decoding="async">' + (p.cap ? '<figcaption>' + p.cap + '</figcaption>' : '') + '</figure>'; return; }
         h += '<figure><div class="phone"><img src="' + G.imgBase + p.src + '" width="1206" height="2622" alt="' + p.alt + '" loading="lazy" decoding="async"></div>' + (p.cap ? '<figcaption>' + p.cap + '</figcaption>' : '') + '</figure>';
       });
-      (s.ph || []).forEach(function (p) { h += '<div class="ph" role="img" aria-label="' + G.ui.placeholder + ': ' + p.title + '"><div><b>' + G.ui.placeholder + '</b>' + p.title + '</div></div>'; });
       h += '</div>';
     }
     return h;
