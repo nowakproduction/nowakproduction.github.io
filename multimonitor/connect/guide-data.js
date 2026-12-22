@@ -12,7 +12,7 @@
   var chain = function (items) { return P(items.join(' › ')); };
 
   var img = {
-    empty: { src: 'app-cameras-empty.webp', alt: 'MultiMonitor Cameras screen on first start: tips, an empty list and the Add camera button', cap: 'Cameras: first start' },
+    empty: { src: 'app-cameras-empty.webp', alt: 'MultiMonitor Cameras screen on first start: tips, an empty camera list with Add camera, and Lights with Add light', cap: 'Cameras: first start' },
     localNet: { src: 'app-local-network.webp', card: true, w: 800, h: 279, alt: 'Allow Local Network access card in MultiMonitor', cap: 'The app’s Local Network reminder' },
     foundLumix: { src: 'app-found-lumix.webp', card: true, w: 800, h: 180, alt: 'Found section with a LUMIX DC-S5M2 and a Connect button', cap: 'The camera is in Found' },
     confirmLumix: { src: 'app-confirm-lumix.webp', card: true, w: 800, h: 312, alt: 'Confirm on the camera card under the LUMIX camera', cap: 'The app waits for the camera' },
