@@ -248,3 +248,5 @@ footer .social svg{width:20px;height:20px}
 .shot figure.cardshot{width:400px}.cardshot img{width:100%;border-radius:16px;border:1px solid #2f2f33}
 .hero.slim::before{inset:-80px 0 -160%}
 .msg{font-family:var(--font);font-weight:600;color:var(--text)}
+.callout span span{display:inline}
+.callout .path{font-family:var(--mono);font-size:.88em;color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:2px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}

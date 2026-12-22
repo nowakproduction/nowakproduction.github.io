@@ -1,28 +1,28 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jak połączyć kamerę z MultiMonitorem — poradnik</title>
-<meta name="description" content="Wybierz markę i model aparatu, a zobaczysz krok po kroku, jak połączyć go z MultiMonitorem na iPhonie: ustawienia w aparacie, Wi-Fi w telefonie i kroki w aplikacji.">
+<title>Connect your camera — MultiMonitor</title>
+<meta name="description" content="Pick your camera brand and model to see, step by step, how to connect it to MultiMonitor on iPhone: the camera menu, the iPhone's Wi-Fi and the steps in the app.">
 <meta name="theme-color" content="#0a0a0a">
-<meta property="og:title" content="Jak połączyć kamerę z MultiMonitorem">
-<meta property="og:description" content="Instrukcja krok po kroku dla Twojego modelu aparatu: LUMIX, Sony i iPhone z Blackmagic Camera.">
+<meta property="og:title" content="Connect your camera to MultiMonitor">
+<meta property="og:description" content="Step-by-step setup for your camera model: Panasonic LUMIX, Sony and iPhone with Blackmagic Camera.">
 <meta property="og:image" content="https://nowakproduction.github.io/multimonitor/app/img/og.jpg">
-<meta property="og:url" content="https://nowakproduction.github.io/multimonitor/connect/pl/">
+<meta property="og:url" content="https://nowakproduction.github.io/multimonitor/connect/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="pl_PL">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://nowakproduction.github.io/multimonitor/connect/pl/">
-<link rel="icon" href="../../app/img/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../../app/img/apple-touch-icon.png">
+<link rel="canonical" href="https://nowakproduction.github.io/multimonitor/connect/">
+<link rel="icon" href="../app/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../app/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="../connect.css">
+<link rel="stylesheet" href="connect.css">
 </head>
 <body>
-<a class="skip" href="#top">Przejdź do treści</a>
+<a class="skip" href="#top">Skip to content</a>
 
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -37,11 +37,11 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../../app/" aria-label="MultiMonitor — strona główna"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Multi</b><span>Monitor</span></span></a>
+    <a class="brand" href="../app/" aria-label="MultiMonitor home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Multi</b><span>Monitor</span></span></a>
     <nav class="navlinks" aria-label="Main">
-      <a class="hide-m" href="#pick">Wybierz kamerę</a>
-      <a class="hide-m" href="#help">Problemy</a>
-      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6833035346"><svg aria-hidden="true"><use href="#apple"/></svg>Pobierz</a>
+      <a class="hide-m" href="#pick">Pick your camera</a>
+      <a class="hide-m" href="#help">Troubleshooting</a>
+      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6833035346"><svg aria-hidden="true"><use href="#apple"/></svg>Download</a>
     </nav>
   </div>
 </header>
@@ -51,9 +51,9 @@
 <section class="hero slim">
   <div class="wrap">
     <div>
-      <span class="eyebrow"><i></i>Poradnik połączenia</span>
-      <h1>Połącz kamerę <span class="accent">z MultiMonitorem.</span></h1>
-      <p class="lead">Wybierz markę i model aparatu. Pokażemy po kolei, co ustawić w aparacie, w iPhonie i w aplikacji.</p>
+      <span class="eyebrow"><i></i>Connection guide</span>
+      <h1>Connect your camera <span class="accent">to MultiMonitor.</span></h1>
+      <p class="lead">Pick the brand and the model. You get every step, in order: on the camera, on the iPhone and in the app.</p>
     </div>
   </div>
 </section>
@@ -63,16 +63,16 @@
     <div class="picker plan pro">
       <div class="fields">
         <div class="field">
-          <label for="brand">Marka</label>
-          <div class="select"><select id="brand"><option value="">Wybierz markę…</option></select></div>
+          <label for="brand">Brand</label>
+          <div class="select"><select id="brand"><option value="">Choose a brand…</option></select></div>
         </div>
         <div class="field">
           <label for="model">Model</label>
-          <div class="select"><select id="model" disabled><option value="">Najpierw wybierz markę</option></select></div>
+          <div class="select"><select id="model" disabled><option value="">Choose a brand first</option></select></div>
         </div>
       </div>
       <div class="ways" id="ways" hidden>
-        <span id="ways-label">Jak chcesz się połączyć?</span>
+        <span id="ways-label">How do you want to connect?</span>
         <div class="seg" role="group" aria-labelledby="ways-label" id="seg"></div>
       </div>
     </div>
@@ -81,8 +81,8 @@
 
 <section class="sec" style="padding-top:0">
   <div class="wrap">
-    <p class="empty" id="empty">Po wybraniu modelu pojawi się tu instrukcja.</p>
-    <noscript><p class="empty">Wybór modelu działa z włączonym JavaScriptem. Krótka instrukcja jest też w aplikacji: <b>Dodaj kamerę › Jak się połączyć</b>.</p></noscript>
+    <p class="empty" id="empty">Choose a model and the steps appear here.</p>
+    <noscript><p class="empty">Choosing a model needs JavaScript. A short version is in the app: <b>Add camera › How to connect</b>.</p></noscript>
     <article class="guide" id="guide" hidden aria-live="polite"></article>
   </div>
 </section>
@@ -91,18 +91,18 @@
 
 <footer>
   <div class="wrap">
-    <nav class="social" aria-label="MultiMonitor w mediach społecznościowych">
+    <nav class="social" aria-label="MultiMonitor on social media">
       <a href="https://www.instagram.com/multimonitor.production" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg aria-hidden="true"><use href="#ig"/></svg></a>
       <a href="https://www.tiktok.com/@multimonitor" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg aria-hidden="true"><use href="#tt"/></svg></a>
       <a href="https://www.youtube.com/channel/UCWh7NQBr3fKex3XPoaeMuEA" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg aria-hidden="true"><use href="#yt"/></svg></a>
       <a href="https://www.facebook.com/profile.php?id=61597193452451" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg aria-hidden="true"><use href="#fb"/></svg></a>
     </nav>
-    <span>© 2026 NowakProduction. MultiMonitor to niezależna aplikacja, niezwiązana z Panasonic, Sony, Blackmagic Design ani Apple. LUMIX, Sony i Blackmagic Camera są znakami towarowymi swoich właścicieli.</span>
-    <span><a href="../../app/">MultiMonitor</a> · <a href="../../privacy/#pl">Prywatność</a> · <a href="../../terms/#pl">Regulamin</a> · <a href="mailto:nowakproduction+multimonitor@gmail.com">Pomoc</a></span>
+    <span>© 2026 NowakProduction. MultiMonitor is an independent app, not affiliated with Panasonic, Sony, Blackmagic Design or Apple. LUMIX, Sony and Blackmagic Camera are trademarks of their owners.</span>
+    <span><a href="../app/">MultiMonitor</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="mailto:nowakproduction+multimonitor@gmail.com">Support</a></span>
   </div>
 </footer>
 
-<script src="../guide-data-pl.js"></script>
-<script src="../guide.js"></script>
+<script src="guide-data.js"></script>
+<script src="guide.js"></script>
 </body>
 </html>

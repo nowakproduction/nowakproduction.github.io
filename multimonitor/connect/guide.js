@@ -1,4 +1,4 @@
-/* MultiMonitor — connection guide renderer. Content lives in guide-data-<lang>.js (window.GUIDE). */
+/* MultiMonitor — connection guide renderer. Content lives in guide-data.js (window.GUIDE). */
 (function () {
   'use strict';
   var G = window.GUIDE;
