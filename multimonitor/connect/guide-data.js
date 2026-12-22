@@ -424,8 +424,8 @@
         ],
         ways: {
           direct: { label: 'Camera Wi-Fi', detail: 'One camera straight to the iPhone. No internet meanwhile.' },
-          hotspot: { label: 'iPhone hotspot', tag: 'Several cameras', detail: 'The iPhone shares a hotspot, the cameras join it.' },
-          router: { label: 'Shared network (router)', tag: 'Several cameras', detail: 'Camera and iPhone on one Wi-Fi.' }
+          hotspot: { label: 'iPhone hotspot', tag: 'Multi-camera', detail: 'The iPhone shares a hotspot, the cameras join it.' },
+          router: { label: 'Shared network (router)', tag: 'Multi-camera', detail: 'Camera and iPhone on one Wi-Fi.' }
         },
         build: lumixBuild
       },
@@ -438,8 +438,8 @@
         ],
         ways: {
           direct: { label: 'Camera Wi-Fi Direct', detail: 'One camera straight to the iPhone. No internet meanwhile.' },
-          hotspot: { label: 'iPhone hotspot', tag: 'Several cameras', detail: 'The iPhone shares a hotspot, the cameras join it.' },
-          router: { label: 'Shared network (router)', tag: 'Several cameras', detail: 'Camera and iPhone on one Wi-Fi.' }
+          hotspot: { label: 'iPhone hotspot', tag: 'Multi-camera', detail: 'The iPhone shares a hotspot, the cameras join it.' },
+          router: { label: 'Shared network (router)', tag: 'Multi-camera', detail: 'Camera and iPhone on one Wi-Fi.' }
         },
         build: sonyBuild
       },
