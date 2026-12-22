@@ -237,7 +237,7 @@
     { id: 'a1m2', name: 'Sony α1 II', code: 'ILCE-1M2', status: 'ok', guide: '2440', auth: 'toggle', noPairing: true, lan: 'builtin' },
     { id: 'a7m4', name: 'Sony α7 IV', code: 'ILCE-7M4', status: 'ok', guide: '2110', auth: 'toggle', fw: '2.00' },
     { id: 'a7m5', name: 'Sony α7 V', code: 'ILCE-7M5', status: 'ok', guide: '2540', auth: 'always' },
-    { id: 'a7rm5', name: 'Sony α7R V', code: 'ILCE-7RM5', status: 'ok', guide: '2230', auth: 'toggle', fw: '2.00', unsureModel: true },
+    { id: 'a7rm5', name: 'Sony α7R V', code: 'ILCE-7RM5', status: 'ok', guide: '2230', auth: 'toggle', fw: '2.00' },
     { id: 'a7rm6', name: 'Sony α7R VI', code: 'ILCE-7RM6', status: 'ok', guide: '2620', auth: 'always' },
     { id: 'a7sm3', name: 'Sony α7S III', code: 'ILCE-7SM3', status: 'ok', guide: '2410', auth: 'toggle',
       fwNote: T('Older firmware shows a [PC Remote Function] menu instead; update to the latest firmware.') },
@@ -272,7 +272,6 @@
   function sonyBuild(m, way) {
     var g = { top: [], facts: [], steps: [], faq: [] };
     var hg = SONY + m.guide + '/v1/en/index.html';
-    if (m.unsureModel) g.top.push({ kind: 'warn', html: T('Listed as “A7R”: this guide assumes the α7R V. Tell us if you mean another generation.') });
     if (m.auth === 'always') g.top.push({ kind: 'info', html: 'On the ' + m.name + ' access authentication is always on: you always enter the camera’s user name and password in the app. There is no pairing on this model.' });
 
     if (m.lan === 'builtin' && way === 'router') {
