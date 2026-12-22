@@ -147,7 +147,7 @@
   function lumixBuild(m, way) {
     var g = { top: [], facts: [], steps: [], faq: [] };
     if (m.status === 'no') {
-      g.top.push({ kind: 'warn', html: B('This model does not work with MultiMonitor yet.') + ' The app finds the S1II on the network, but the camera does not offer the remote control MultiMonitor uses (LUMIX Sync does not support it either). Write to us if you want to hear when that changes.' });
+      g.top.push({ kind: 'warn', html: B('The S1II is not supported yet. We are working on it.') + ' The app already finds this camera on the network, but it cannot control it or show its picture yet. The connection steps will appear here once it works.' });
       return g;
     }
     if (m.wifiOnly) g.top.push({ kind: 'info', html: 'The S5IIX connects to MultiMonitor ' + B('over Wi-Fi only') + '. A USB cable connection is not supported.' });
@@ -418,7 +418,7 @@
         tested: { kind: 'ok', label: 'Tested on hardware' },
         ok: { kind: 'ok', label: 'Supported' },
         lan: { kind: 'warn', label: 'LAN cable' },
-        no: { kind: 'no', label: 'Not supported' }
+        no: { kind: 'warn', label: 'Not supported yet · in progress' }
       }
     },
     brands: [
@@ -429,7 +429,7 @@
           { label: 'Full frame (S series)', ids: ['s5m2', 's5m2x', 's5', 's1h', 's1r', 's9'] },
           { label: 'Micro Four Thirds (G series)', ids: ['gh7', 'gh6', 'gh5m2', 'g9m2', 'g97', 'g100', 'g100d'] },
           { label: 'Box cameras', ids: ['bs1h', 'bgh1'] },
-          { label: 'Not supported', ids: ['s1m2'] }
+          { label: 'Not supported yet (in progress)', ids: ['s1m2'] }
         ],
         ways: {
           direct: { label: 'Camera Wi-Fi', detail: 'One camera straight to the iPhone. No internet meanwhile.' },
