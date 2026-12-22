@@ -414,7 +414,7 @@
     },
     brands: [
       {
-        id: 'lumix', name: 'Panasonic LUMIX',
+        id: 'lumix', name: 'Panasonic',
         models: lumixModels,
         groups: [
           { label: 'Full frame (S series)', ids: ['s5m2', 's5m2x', 's5', 's1h', 's1r', 's9'] },
