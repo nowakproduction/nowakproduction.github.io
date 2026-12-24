@@ -225,50 +225,87 @@
   }
 
   /* ---------- Sony ----------
-     Paths copied from the Help Guides on helpguide.sony.net (identical wording on every model below). */
+     Paths copied from the Help Guides on helpguide.sony.net (identical wording on every model below).
+     Two ways in, picked with the "access" switch: 'password' = [Access Authen.] on (factory setting),
+     'pairing' = [Access Authen.] off. Models with auth 'always' have no switch and no [Pairing] in the menu.
+     Pairing only on the first connection, forgotten after [Initialize]: Remote Shoot Function page and
+     support.d-imaging.sony.co.jp/app/imagingedge/en/instruction/4_1_connection.php ("How to pair").
+     lan: 'none' = no remote control over a LAN cable (helpguide.sony.net/promobile/mc/v1/en/contents/supported_camera.html). */
   var SONY = 'https://helpguide.sony.net/ilc/';
   var sonyModels = [
     { id: 'a1', name: 'Sony α1', code: 'ILCE-1', status: 'ok', guide: '2420', auth: 'toggle', noPairing: true, lan: 'builtin',
-      fwNote: T('Older firmware shows a [PC Remote Function] menu instead; update to the latest firmware.') },
+      fwNote: 'Older firmware shows [PC Remote Function] instead of [Remote Shoot Function]. Update to the latest firmware first.' },
     { id: 'a1m2', name: 'Sony α1 II', code: 'ILCE-1M2', status: 'ok', guide: '2440', auth: 'toggle', noPairing: true, lan: 'builtin' },
-    { id: 'a7m4', name: 'Sony α7 IV', code: 'ILCE-7M4', status: 'ok', guide: '2110', auth: 'toggle', fw: '2.00' },
-    { id: 'a7m5', name: 'Sony α7 V', code: 'ILCE-7M5', status: 'ok', guide: '2540', auth: 'always' },
-    { id: 'a7rm5', name: 'Sony α7R V', code: 'ILCE-7RM5', status: 'ok', guide: '2230', auth: 'toggle', fw: '2.00' },
-    { id: 'a7rm6', name: 'Sony α7R VI', code: 'ILCE-7RM6', status: 'ok', guide: '2620', auth: 'always' },
-    { id: 'a7sm3', name: 'Sony α7S III', code: 'ILCE-7SM3', status: 'ok', guide: '2410', auth: 'toggle',
-      fwNote: T('Older firmware shows a [PC Remote Function] menu instead; update to the latest firmware.') },
+    { id: 'a7m4', lan: 'none', name: 'Sony α7 IV', code: 'ILCE-7M4', status: 'ok', guide: '2110', auth: 'toggle', fw: '2.00' },
+    { id: 'a7m5', lan: 'none', name: 'Sony α7 V', code: 'ILCE-7M5', status: 'ok', guide: '2540', auth: 'always' },
+    { id: 'a7rm5', lan: 'none', name: 'Sony α7R V', code: 'ILCE-7RM5', status: 'ok', guide: '2230', auth: 'toggle', fw: '2.00' },
+    { id: 'a7rm6', lan: 'none', name: 'Sony α7R VI', code: 'ILCE-7RM6', status: 'ok', guide: '2620', auth: 'always' },
+    { id: 'a7sm3', lan: 'none', name: 'Sony α7S III', code: 'ILCE-7SM3', status: 'ok', guide: '2410', auth: 'toggle',
+      fwNote: 'Older firmware shows [PC Remote Function] instead of [Remote Shoot Function]. Update to the latest firmware first.' },
     { id: 'fx30', name: 'Sony FX30', code: 'ILME-FX30', status: 'ok', guide: '2220', auth: 'toggle', fw: '3.00', fwAuth: '2.00' },
     { id: 'fx3', name: 'Sony FX3', code: 'ILME-FX3', status: 'ok', guide: '2210', auth: 'toggle', fw: '4.00', fwAuth: '3.00' },
     { id: 'fx3a', name: 'Sony FX3A', code: 'ILME-FX3A', status: 'ok', guide: '2510', auth: 'toggle' }
   ];
   var NET = 'MENU › (Network)';
 
-  function sonyFaq() {
+  var AUTH_INFO = chain([NET, '[Network Option]', '[Access Authen. Info]']);
+  var AUTH_SWITCH = [NET, '[Network Option]', '[Access Authen. Settings]', '[Access Authen.]'];
+  var PAIRING = chain([NET, '[Cnct./Remote Sht.]', '[Remote Shoot Function]', '[Pairing]']);
+
+  function sonyFaq(m, way, pairing) {
     var f = commonFaq('camera');
-    f.splice(2, 0,
+    var again = [
+      'Check that the camera is on the same network as the iPhone and that ' + P('[Remote Shoot Function] › [Remote Shooting]') + ' is still [On]. Disconnect the camera from Creators’ App and other camera apps.'
+    ];
+    if (pairing) again.push('Still nothing? Open ' + PAIRING + ' again, stay on that screen and tap ' + B('Connect') + ' in the app. The camera forgets its paired devices after ' + P('[Setting Reset] › [Initialize]') + '.');
+    else again.push('After ' + P('[Setting Reset] › [Initialize]') + ' or ' + P('[Reset Network Set.]') + ' set up the network again and check the user name and password in ' + P('[Access Authen. Info]') + ': they may have changed.');
+    var own = [{ q: 'It worked before, and now the camera does not connect', a: again }];
+    if (pairing) {
+      own.push(
+        { q: M('Open pairing on the camera'), a: [
+          'The camera refused this device because its pairing screen was not open. Open ' + PAIRING + ' and stay there: the app connects by itself. Then select ' + P('[OK]') + ' on the camera.'
+        ] },
+        { q: 'The app stays on ' + M('Confirm on the camera'), a: [
+          'The camera waits for you: select ' + P('[OK]') + ' on its screen. After about a minute without an answer the app gives up; tap ' + B('Connect') + ' to try again.'
+        ] },
+        { q: 'Do I have to pair every time?', a: [
+          'No, only the first time. Every iPhone, iPad and Mac is paired separately, and you pair again after deleting and reinstalling the app or after ' + P('[Initialize]') + ' on the camera.'
+        ] }
+      );
+    }
+    own.push(
       { q: M('… needs its access data'), a: [
-        'Access Authentication is on in the camera. Enter the ' + B('User name') + ' and ' + B('Password') + ' shown in ' + P(NET + ' › [Network Option] › [Access Authen. Info]') + '.'
-      ] },
-      { q: M('…: user name or password refused'), a: [
-        'Check the user name and password in [Access Authen. Info] again. If you generated a new password on the camera, the old one no longer works.'
-      ] },
-      { q: M('…: the key does not match the saved fingerprint'), a: [
-        'Another device may answer at this address, or the camera’s key changed (for example after a reset). Compare the fingerprint in the app with ' + P('[Access Authen. Info]') + ' on the camera before you trust it.'
-      ] },
-      { q: 'The camera is listed but stays on ' + M('Confirm on the camera'), a: [
-        'Pairing waits for you on the camera: select ' + P('[OK]') + ' on its screen. If nothing shows there, start ' + P('[Remote Shoot Function] › [Pairing]') + ' on the camera first, then tap Connect again.'
-      ] },
-      { q: M('Could not connect to …'), a: [
-        'The camera takes one remote client at a time. Close Imaging Edge, Creators’ App and other camera apps, then connect again. Check that ' + P('[Remote Shooting]') + ' is still [On].'
+        'Access authentication is on in the camera. Enter the ' + B('User name') + ' and ' + B('Password') + ' from ' + AUTH_INFO + '.'
       ] }
     );
+    if (!pairing) {
+      own.push(
+        { q: M('…: user name or password refused'), a: [
+          'Compare them with [Access Authen. Info] again, including upper and lower case. If you generated a new password on the camera, the old one no longer works.'
+        ] },
+        { q: M('…: the key does not match the saved fingerprint'), a: [
+          'Another device may answer at this address, or the camera’s key changed (for example after a reset). Compare the fingerprint in the app with ' + P('[Access Authen. Info]') + ' on the camera before you trust it.'
+        ] }
+      );
+    }
+    if (m.auth === 'toggle') {
+      own.push({ q: 'I turned [Access Authen.] on or off', a: [
+        'The app still remembers the old way in. Remove the camera from the list in the app, add it again and follow the steps for the new setting.'
+      ] });
+    }
+    own.push({ q: M('Could not connect to …'), a: [
+      'The camera takes one remote client at a time. Close Imaging Edge, Creators’ App, Monitor & Control and other camera apps, then connect again. Check that ' + P('[Remote Shooting]') + ' is still [On].'
+    ] });
+    f.splice.apply(f, [2, 0].concat(own));
     return f;
   }
 
-  function sonyBuild(m, way) {
+  function sonyBuild(m, way, access) {
     var g = { top: [], facts: [], steps: [], faq: [] };
     var hg = SONY + m.guide + '/v1/en/index.html';
-    if (m.auth === 'always') g.top.push({ kind: 'info', html: 'On the ' + m.name + ' access authentication is always on: you always enter the camera’s user name and password in the app. There is no pairing on this model.' });
+    var pairing = m.auth === 'toggle' && access === 'pairing';
+    if (m.auth === 'always') g.top.push({ kind: 'info', html: 'On the ' + m.name + ' access authentication is always on: you enter the camera’s user name and password in the app. There is no pairing on this model.' });
+    if (pairing) g.top.push({ kind: 'warn', html: 'With [Access Authen.] off, the picture and the controls travel without a password or encryption, so someone else on the network could see them or reach the camera. Sony recommends keeping it on. Use pairing only on a network you trust.' });
 
     if (m.lan === 'builtin' && way === 'router') {
       g.top.push({ kind: 'info', html: 'LAN cable instead of Wi-Fi: plug the camera into the router, set ' + chain([NET, '[Wired LAN]', '[Wired LAN Connect]', '[On]']) + ' and skip the [Wi-Fi] steps on the camera.' });
@@ -277,6 +314,7 @@
     var fw = [];
     if (m.fw) fw.push('[Wi-Fi Connect] needs camera firmware ' + m.fw + ' or later' + (m.fwAuth ? ' ([Access Authen.] ' + m.fwAuth + ' or later)' : '') + '.');
     if (m.fwNote) fw.push(m.fwNote);
+    if (m.lan === 'none' && way === 'router') fw.push('Wi-Fi only: Sony does not list this model for remote control over a LAN cable, even with a USB-C adaptor.');
     g.facts.push({ title: 'Requirements', items: [
       'An iPhone or iPad with MultiMonitor from the App Store.',
       'The camera with a charged battery, on the latest firmware.',
@@ -284,9 +322,9 @@
       'One camera in the Free version; several at once with Pro.'
     ].concat(fw) });
     g.facts.push({ title: 'Before you start', items: [
-      'Close Imaging Edge and other camera apps. The camera takes one remote client at a time.',
+      'Disconnect the camera from Creators’ App and close Imaging Edge and other camera apps. The camera takes one remote client at a time.',
       way === 'direct' ? 'While the iPhone is on the camera’s network it has no internet.' : 'For several cameras use 5 GHz. Each camera needs about 6 Mbit/s.',
-      'You set up the camera once. Next time the camera and the app remember each other.',
+      pairing ? 'You pair once on each iPhone, iPad or Mac. Later the app connects without asking.' : 'You enter the user name and password once. The app saves them for the next connection.',
       'Menu names come from the ' + A(hg, m.name + ' Help Guide') + '.'
     ] });
 
@@ -301,49 +339,70 @@
       st.cam('Check that the camera has joined: open ' + chain([NET, '[Wi-Fi]', '[Display Wi-Fi Info.]']) + '. An IP address there means it is connected to ' + (way === 'hotspot' ? 'the hotspot' : 'the router') + '.', {
         sub: 'No IP address? Go back to [Access Point Set.], check the network and the password, and only then go on.' + (m.lan === 'builtin' && way === 'router' ? ' On a LAN cable look in ' + chain([NET, '[Wired LAN]', '[Display Wired LAN Info.]']) + '.' : '')
       });
+    } else {
+      st.cam('Set ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Connect]', '[Off]']) + ', so that the camera does not join another network.');
     }
-    st.cam('Open ' + chain([NET, '[Cnct./Remote Sht.]', '[Remote Shoot Function]', '[Remote Shooting]', '[On]']) + '.');
-    if (way === 'direct') {
-      st.cam('In the same menu open ' + chain(['[Remote Shoot Function]', '[Wi-Fi Direct Info.]']) + '. The camera shows its network name (SSID) and password.', {
-        sub: '2.4 or 5 GHz for this network: ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Frequency Band]']) + '. If the iPhone cannot join, try ' + chain([NET, '[Network Option]', '[Wi-Fi Direct Settings]', '[Type2]']) + '.'
+    if (pairing) {
+      st.cam('Turn access authentication off: ' + chain(AUTH_SWITCH.concat('[Off]')) + '.', { sub: 'Already off? Go on to the next step.' });
+    }
+    st.cam('Open ' + chain([NET, '[Cnct./Remote Sht.]', '[Remote Shoot Function]', '[Remote Shooting]', '[On]']) + '.', {
+      sub: 'Do not use [Smartphone Connection] in the same menu. It is a separate function for Sony’s Creators’ App and does not connect MultiMonitor.'
+    });
+    if (!pairing) {
+      st.cam('Open ' + AUTH_INFO + ' and note the ' + B('user name') + ' and ' + B('password') + ': you type them in the app.', {
+        sub: 'The camera made them up itself; they are not your Sony account or the Wi-Fi password. ' + (m.auth === 'always'
+          ? 'You can change them in [Access Authen. Settings].'
+          : 'The camera may also offer [Access Authen. Info] right after you turn on [Remote Shooting]. If it does not, check that ' + chain(AUTH_SWITCH) + ' is [On], as it is from the factory.')
       });
     }
-    st.cam('With [Remote Shooting] on, the camera shows a message about access authentication. Select ' + P('[Access Authen. Info]') + ' there and note the ' + B('user name') + ' and ' + B('password') + ': you type them in the app.', {
-      sub: 'No message, or you closed it? The same data is in ' + chain([NET, '[Network Option]', '[Access Authen. Info]']) + '. ' + (m.auth === 'always'
-        ? 'You can change the user name and password in [Access Authen. Settings].'
-        : 'Access authentication is on by default. If you turned it off in ' + P('[Network Option] › [Access Authen. Settings] › [Access Authen.]') + ', ' + (way === 'direct' ? 'you do not need them.' : 'open ' + chain(['[Remote Shoot Function]', '[Pairing]']) + ' now instead' + (m.noPairing ? ', or skip pairing with ' + P('[Connect without Pairing] › [Enable]') : '') + '.'))
-    });
-
     if (way === 'direct') {
+      st.cam('Open ' + chain([NET, '[Cnct./Remote Sht.]', '[Remote Shoot Function]', '[Wi-Fi Direct Info.]']) + '. The camera shows its network name (SSID) and Wi-Fi password. Keep this screen open.', {
+        sub: (pairing ? '' : 'This is a different password than the one in [Access Authen. Info]. ') + '2.4 or 5 GHz for this network: ' + chain([NET, '[Wi-Fi]', '[Wi-Fi Frequency Band]']) + '. If the iPhone cannot join, try ' + chain([NET, '[Network Option]', '[Wi-Fi Direct Settings]', '[Type2]']) + '.'
+      });
       st.phone('On the iPhone open ' + P('Settings › Wi-Fi') + ', choose the network from [Wi-Fi Direct Info.] and type its password.', {
         sub: 'While the iPhone is on the camera’s network it has no internet. That is normal.'
+      });
+    } else if (pairing) {
+      st.cam('Open ' + PAIRING + ' and stay on that screen.', {
+        sub: 'The camera lets a new device in only while this screen is open.' + (m.noPairing ? ' This model can also skip pairing with ' + P('[Remote Shoot Function] › [Connect without Pairing] › [Enable]') + ', but then it lets in any device on the network.' : '')
       });
     }
 
     st.app('Open MultiMonitor. On ' + B('Cameras') + ' tap ' + B('Add camera') + ', then under ' + B('Camera type') + ' tap ' + B('Sony') + '.', { shots: [img.empty] });
     st.app('The first time, the app shows a notice about Sony cameras. Read it and tap ' + B('Agree') + '.', { shots: [img.termsSony] });
     localNetworkStep(st);
-    st.app('The camera shows up under ' + B('Found') + ' with its model name. Tap ' + B('Connect') + '.', { shots: [img.foundSony] });
-    st.app('In ' + M('Access to …') + ' enter the ' + B('User name') + ' and ' + B('Password') + ' from [Access Authen. Info] and tap ' + B('Connect') + '.', {
-      sub: 'The app remembers the camera’s key from the first connection and warns you if it ever changes. It also saves the access data, so next time it connects without asking.' + (m.auth === 'toggle' ? ' With access authentication off, leave both fields empty.' : ''),
-      shots: [img.accessSony]
+    st.app('The camera shows up under ' + B('Found') + ' with its model name. Tap ' + B('Connect') + '.', {
+      sub: pairing ? 'The app does not ask for a user name or password.' : null,
+      shots: [img.foundSony]
     });
-    if (m.auth === 'toggle' && way !== 'direct') {
-      st.cam('Only with access authentication off: the camera shows this device’s name. Select ' + P('[OK]') + '.', {
-        sub: 'The app shows ' + M('Confirm on the camera') + ' meanwhile. Pairing is needed only the first time.',
+    if (!pairing) {
+      st.app('In ' + M('Access to …') + ' enter the ' + B('User name') + ' and ' + B('Password') + ' from [Access Authen. Info] and tap ' + B('Connect') + '.', {
+        sub: 'Only the first time: the app saves them and connects without asking later. It also remembers the camera’s key and warns you if it ever changes.',
+        shots: [img.accessSony]
+      });
+    } else if (way === 'direct') {
+      st.cam('If the app shows ' + M('Confirm on the camera') + ', select ' + P('[OK]') + ' on the camera. If it shows ' + M('Open pairing on the camera') + ', open ' + PAIRING + ' and then select ' + P('[OK]') + '.', {
+        sub: 'Sony’s guide asks for pairing only when the camera joins a shared network, so over Wi-Fi Direct you may not see this at all.'
+      });
+    } else {
+      st.cam('The camera shows this device’s name. Select ' + P('[OK]') + ', and ' + P('[OK]') + ' again if it asks to confirm the pairing.', {
+        sub: 'The app shows ' + M('Confirm on the camera') + ' meanwhile. You have about a minute. You pair only the first time.',
         shots: [img.confirmSony]
       });
     }
     st.app('Done. Once connected the app opens the live view. With several cameras tap ' + B('Grid preview') + ' after adding the last one.', { shots: [img.liveSony] });
+    st.app('Next time: ' + (way === 'direct' ? 'turn the camera on and join its Wi-Fi on the iPhone again.' : 'turn the camera on and put it and the iPhone on the same network.') + ' The app connects ' + (pairing ? 'without pairing again.' : 'with the saved user name and password.'), {
+      sub: pairing ? 'If it does not, open [Pairing] on the camera again and tap ' + B('Connect') + '.' : 'If it does not, check that [Remote Shooting] is still [On] and compare the password with [Access Authen. Info].'
+    });
     if (way !== 'direct') {
       st.app('More cameras: repeat the camera steps for each one (same network), then ' + B('Add camera › Sony') + ' in the app.', { sub: 'The Free version connects one camera at a time. Several cameras need Pro.' });
     }
     st.app('If the camera does not show up, enter its address: ' + B('Add camera › Enter the address manually') + ', fill in ' + B('Camera IP address') + ' and tap ' + B('Find camera') + '.', {
-      sub: 'The camera shows its IP address in ' + chain([NET, '[Wi-Fi]', '[Display Wi-Fi Info.]']) + '.',
+      sub: way === 'direct' ? null : 'The camera shows its IP address in ' + chain([NET, '[Wi-Fi]', '[Display Wi-Fi Info.]']) + '.',
       shots: [img.manual]
     });
 
-    g.faq = sonyFaq();
+    g.faq = sonyFaq(m, way, pairing);
     return g;
   }
 
@@ -440,6 +499,14 @@
           direct: { label: 'Camera Wi-Fi Direct', detail: 'One camera straight to the iPhone. No internet meanwhile.' },
           hotspot: { label: 'iPhone hotspot', tag: 'Multi-camera', detail: 'The iPhone shares a hotspot, the cameras join it.' },
           router: { label: 'Shared network (router)', tag: 'Multi-camera', detail: 'Camera and iPhone on one Wi-Fi.' }
+        },
+        access: {
+          label: 'How does the camera let the app in?',
+          appliesTo: function (m) { return m.auth === 'toggle'; },
+          options: {
+            password: { label: 'User name and password', detail: 'Recommended. [Access Authen.] on, as from the factory. Type them in once.' },
+            pairing: { label: 'Pairing', detail: '[Access Authen.] off. Confirm once on the camera, no encryption.' }
+          }
         },
         build: sonyBuild
       },

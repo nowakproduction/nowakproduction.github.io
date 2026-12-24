@@ -4,8 +4,8 @@
   var G = window.GUIDE;
   if (!G) return;
   var $ = function (id) { return document.getElementById(id); };
-  var brandSel = $('brand'), modelSel = $('model'), ways = $('ways'), seg = $('seg'), guide = $('guide'), empty = $('empty');
-  var state = { brand: null, model: null, way: null };
+  var brandSel = $('brand'), modelSel = $('model'), ways = $('ways'), seg = $('seg'), access = $('access'), accessSeg = $('access-seg'), guide = $('guide'), empty = $('empty');
+  var state = { brand: null, model: null, way: null, access: null };
 
   var ICONS = {
     camera: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="12" height="10" rx="2" fill="none" stroke="#7c8bff" stroke-width="1.6"/><path d="M14 9l4-2.5v7L14 11z" fill="none" stroke="#7c8bff" stroke-width="1.6" stroke-linejoin="round"/></svg>',
@@ -42,14 +42,30 @@
     if (!m || !b.ways) { ways.hidden = true; return; }
     var list = m.ways || Object.keys(b.ways);
     if (list.indexOf(state.way) < 0) state.way = list[0];
-    list.forEach(function (w) {
-      var d = b.ways[w], btn = document.createElement('button');
-      btn.type = 'button'; btn.setAttribute('aria-pressed', String(w === state.way));
-      btn.innerHTML = '<b>' + d.label + (d.tag ? '<span class="tag">' + d.tag + '</span>' : '') + '</b><span>' + d.detail + '</span>';
-      btn.addEventListener('click', function () { state.way = w; sync(true); });
-      seg.appendChild(btn);
-    });
+    fillSeg(seg, b.ways, list, 'way');
     ways.hidden = list.length < 2;
+  }
+
+  /* Second choice, only for brands that have one (Sony: password or pairing). */
+  function fillAccess() {
+    accessSeg.innerHTML = '';
+    var a = state.brand && state.brand.access;
+    if (!state.model || !a || !a.appliesTo(state.model)) { state.access = null; access.hidden = true; return; }
+    var list = Object.keys(a.options);
+    if (list.indexOf(state.access) < 0) state.access = list[0];
+    $('access-label').textContent = a.label;
+    fillSeg(accessSeg, a.options, list, 'access');
+    access.hidden = false;
+  }
+
+  function fillSeg(box, options, list, key) {
+    list.forEach(function (id) {
+      var d = options[id], btn = document.createElement('button');
+      btn.type = 'button'; btn.setAttribute('aria-pressed', String(id === state[key]));
+      btn.innerHTML = '<b>' + d.label + (d.tag ? '<span class="tag">' + d.tag + '</span>' : '') + '</b><span>' + d.detail + '</span>';
+      btn.addEventListener('click', function () { state[key] = id; sync(true); });
+      box.appendChild(btn);
+    });
   }
 
   function shotsHtml(s) {
@@ -71,7 +87,7 @@
   function render() {
     var b = state.brand, m = state.model;
     if (!b || !m) { guide.hidden = true; empty.hidden = false; return; }
-    var g = b.build(m, state.way), h = '';
+    var g = b.build(m, state.way, state.access), h = '';
     h += '<div class="model-head"><h2>' + m.name + '</h2>' + (m.code ? '<span class="mono" style="color:var(--muted)">' + m.code + '</span>' : '');
     if (m.status && G.ui.status[m.status]) { var st = G.ui.status[m.status]; h += '<span class="badge ' + st.kind + '"><span class="dot"></span>' + st.label + '</span>'; }
     h += '</div>';
@@ -105,9 +121,10 @@
   function sync(push) {
     brandSel.value = state.brand ? state.brand.id : '';
     fillWays();
+    fillAccess();
     render();
     if (push) {
-      var hash = state.brand ? '#' + state.brand.id + (state.model ? '/' + state.model.id + (state.way && !ways.hidden ? '/' + state.way : '') : '') : '';
+      var hash = state.brand ? '#' + state.brand.id + (state.model ? '/' + state.model.id + (state.way && !ways.hidden ? '/' + state.way + (state.access ? '/' + state.access : '') : '') : '') : '';
       if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname);
     }
   }
@@ -126,6 +143,7 @@
     state.model = state.brand ? (modelById(state.brand, p[1]) || (state.brand.models.length === 1 ? state.brand.models[0] : null)) : null;
     modelSel.value = state.model ? state.model.id : '';
     state.way = p[2] || null;
+    state.access = p[3] || null;
     sync(false);
   }
   window.addEventListener('hashchange', fromHash);

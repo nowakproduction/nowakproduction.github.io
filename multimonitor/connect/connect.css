@@ -196,7 +196,7 @@ footer .social svg{width:20px;height:20px}
 .ways{margin-top:22px}
 .ways>span{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .seg{display:grid;grid-template-columns:1fr;gap:8px}
-@media (min-width:640px){.seg{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:640px){.seg{grid-template-columns:repeat(3,1fr)}#access-seg{grid-template-columns:repeat(2,1fr)}}
 .seg button{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:14px 16px;border-radius:14px;background:#121216;border:1px solid #2f2f33}
 .seg button b{display:block;font-size:15px;letter-spacing:-.01em}
 .seg button span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.35}
