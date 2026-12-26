@@ -11,31 +11,50 @@
 <header class="top"><a class="name" href="../">MultiMonitor</a><nav><a href="../">Guide</a><a href="../pricing/">Pricing</a><a href="../privacy/" aria-current=page>Privacy</a><a href="../terms/">Terms</a><a href="./" hreflang="en" lang="en">English</a><a href="./#pl" hreflang="pl" lang="pl">Polski</a><a href="./#de" hreflang="de" lang="de">Deutsch</a><a href="./#es" hreflang="es" lang="es">Español</a></nav></header>
 
 <h1>Privacy policy</h1>
-<p>Last updated: 2 December 2026</p>
-<p>MultiMonitor shows the picture of your cameras and controls them over your local network. We built it to collect as little as possible.</p>
+<p>Last updated: 26 December 2026</p>
+<p>MultiMonitor shows the picture of your cameras and controls them over your local network or a USB cable; it also controls lights. We built it to collect as little as possible.</p>
 <h3>What stays on your device</h3>
 <ul>
-<li>Your saved cameras (name, model, network address and identifier), your settings, the LUT files you import and a diagnostic log of what the app did.</li>
-<li>The live picture goes straight from the camera to the app and is never stored or sent anywhere.</li>
-<li>None of this leaves your device. The diagnostic log is sent only if you choose to share it yourself (for example by e-mail).</li>
+<li>Your saved cameras (name, model, network address and identifier) and lights (with the keys that control them), the camera passwords you enter (in the device's keychain, used only to log in to that camera), your settings, the LUT files you import, the audio you record, your reference frames and a diagnostic log of what the app did.</li>
+<li>The live picture goes straight from the camera to the app. It is stored only when you save a snapshot (to Photos) or a reference frame (in the app), and it reaches us only if you attach a screenshot to a problem report.</li>
+<li>None of this leaves your device unless you send it: when you share the diagnostic log, a setup or a recording, or send a problem report (see <a href="#problem-reports">Problem reports</a>). Your own device backups may contain a copy.</li>
 </ul>
 <h3>What we do not do</h3>
-<ul><li>No account, no advertising, no analytics, no tracking, no selling of data.</li></ul>
+<ul><li>No account with us, no advertising, no analytics, no tracking, no selling of data.</li></ul>
 <h3>Purchases</h3>
-<p>MultiMonitor Pro is bought through Apple's App Store; Apple handles the payment. To confirm and restore purchases the app uses <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, which receives an anonymous app user ID and the purchase details from Apple — no name, e-mail or payment card.</p>
+<p>MultiMonitor Pro is bought through Apple's App Store; Apple handles the payment. To confirm and restore purchases the app uses <a href="https://www.revenuecat.com/privacy">RevenueCat</a> and contacts it each time it starts, also on the free plan. RevenueCat receives an anonymous app user ID, the purchase details from Apple and technical data: your IP address, an identifier that Apple gives this device for our apps, its model, system and languages, the app version and your App Store country — no name, e-mail or payment card. If you choose Sign in with Apple in Settings (optional on iPhone and iPad, to use Pro on all your devices), RevenueCat keeps an identifier that Apple creates for you in our app with your purchases, instead of the anonymous one. The dates of a free trial are also kept in the device's keychain, where they remain if you delete the app.</p>
 <h3>On the Mac</h3>
 <ul>
-<li><strong>Sign in with Apple</strong> starts the trial and keeps your purchase. The app asks Apple for no name and no e-mail; it gets only an anonymous identifier, which RevenueCat keeps with the start of your trial and your purchase. The start of the trial is also kept in the Mac's keychain.</li>
+<li><strong>Sign in with Apple</strong> starts the trial and keeps your purchase. The app asks Apple for no name and no e-mail; it gets only an identifier that Apple creates for you in our app, which RevenueCat keeps with the start of your trial and your purchase. The start of the trial is also kept in the Mac's keychain.</li>
 <li><strong>Paying.</strong> Paddle, the Merchant of Record, collects what a payment needs (such as your e-mail, country and payment details) under the <a href="https://www.paddle.com/legal/privacy">Paddle privacy notice</a>. We learn only that the purchase was made.</li>
 <li><strong>Updates.</strong> The app downloads the list of versions from this website; like any web request, it shows the server your IP address and the app's version.</li>
 <li><strong>Lights and control.</strong> Lights connect over Bluetooth, and Companion or Stream Deck over your local network; the paired devices are stored only on your Mac.</li>
 </ul>
+<h3 id="problem-reports">Problem reports</h3>
+<p>When you tap <strong>Send</strong> in “Report a problem”, the app sends us a report so that we can find and fix the fault. Nothing is sent before that, and you can read the text and see the picture under “What will be sent”.</p>
+<ul>
+<li><strong>What it contains:</strong> your description and the kind of problem; the version and plan of the app; the model, system and language of your device; the camera or light concerned (name, model, identifier, address in your local network, state, errors), the number, models and states of your other cameras and lights; and the diagnostic log: everything from the last 30 minutes (which can include the names, local addresses and identifiers of your other cameras and lights), plus the entries about that camera or light from up to about two days.</li>
+<li><strong>Screenshot (you can turn it off):</strong> it shows the app as it was on your screen, which can include the picture from your cameras and the people in it. We do not edit it. The app takes none while a password is shown in a password field.</li>
+<li><strong>Names:</strong> the names you gave your cameras and lights are included as you typed them.</li>
+<li><strong>E-mail (optional):</strong> only if you want a reply. We use it for that report only.</li>
+<li><strong>What is removed:</strong> before the preview, the app removes passwords, keys, Wi-Fi names, e-mail addresses and public IP addresses that it recognises in the text. This is automatic and may miss something, so please check the preview.</li>
+</ul>
+<p><strong>Where it goes.</strong> The report travels encrypted to our server at Cloudflare and is stored in a private repository at GitHub, which only we use. GitHub also e-mails us a notice with your description and reply address. Both are US companies and may process data outside the EU; both take part in the EU-U.S. Data Privacy Framework. Your IP address reaches Cloudflare with the request; our server uses it only to limit the number of reports, and does not store it with the report. If you choose to send the report by e-mail instead, it reaches us as an ordinary e-mail.</p>
+<p><strong>How long.</strong> If a report cannot be delivered (no connection, or our server is not taking reports), it waits on your device, outside your backups. While it is open, the app keeps trying for 14 days; after that, when you next open “Report a problem”, it offers to send the report by e-mail or delete it, and it deletes the report itself 30 days after you tapped Send, or the next time you open the app after that. If you send a report by e-mail, the app makes temporary copies of its files for your mail app. On iPhone and iPad it deletes them when the mail window closes; on a Mac, when you next send a report by e-mail or open the app. The e-mail itself stays in your mail app until you delete it. We keep reports for 180 days; then the files and the text are removed automatically, which can take a little longer when there are many. Older versions of the files and of the text, including your reply address, can remain in the change history at GitHub, and notices in our mailbox, until we clear them.</p>
+<p><strong>Your rights.</strong> We process reports because of our legitimate interest in fixing faults and answering you (Art. 6(1)(f) GDPR). To see or delete a report, or to object, write to <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a> with the approximate time and the camera or light concerned: without an e-mail address in it we cannot tell whose report it is. You can also complain to a data protection authority. The person responsible is named under Newsletter.</p>
 <h3>Local network</h3>
-<p>iOS asks for access to the local network because the app talks directly to the cameras. The app does not scan the network on its own: it looks for cameras only when you tap Add camera, Connect or Search.</p>
+<p>iOS asks for access to the local network because the app talks directly to your cameras and lights. The app searches the network when you look for a camera or a light, for example with Add camera, Connect or Search. While it is open, it also searches on its own for a saved camera or light that should be connected but does not answer at its last address.</p>
+<h3>Other permissions on iPhone and iPad</h3>
+<ul>
+<li><strong>Bluetooth:</strong> to find and control lights.</li>
+<li><strong>Microphone:</strong> to show the sound level, play the sound to your headphones and, only when you start it, record it to files on your device.</li>
+<li><strong>Camera:</strong> only to control a camera connected with a USB cable; the app does not use this device's own camera.</li>
+<li><strong>Photos:</strong> only to save the snapshots you take.</li>
+</ul>
 <h3>Children</h3>
 <p>The app is not directed at children and does not knowingly collect any data from them.</p>
 <h3 id="newsletter">Newsletter</h3>
-<p>If you sign up on our <a href="../newsletter/">newsletter page</a>, we keep your e-mail address, the topics you chose (Mac version, big updates), the language of the page and where you came from (for example a Facebook post), to send you news about MultiMonitor. The app itself never asks for your e-mail.</p>
+<p>If you sign up on our <a href="../newsletter/">newsletter page</a>, we keep your e-mail address, the topics you chose (Mac version, big updates), the language of the page and where you came from (for example a Facebook post), to send you news about MultiMonitor. The app asks for an e-mail address only in a problem report, where it is optional and never used for the newsletter.</p>
 <ul>
 <li><strong>Who is responsible:</strong> Dawid Nowak, ul. Chabrowa 75, 44-141 Gliwice, Poland, NIP (tax ID) 9691650862, <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a>.</li>
 <li><strong>Legal basis:</strong> your consent (Art. 6(1)(a) GDPR), given by ticking the consent box when you sign up. We keep your data until you unsubscribe.</li>
@@ -46,31 +65,50 @@
 <p>We will publish changes to this policy on this page. Questions: <a href="mailto:nowakproduction+multimonitor@gmail.com">contact</a>.</p>
 
 <h1 id="pl">Polityka prywatności</h1>
-<p>Ostatnia zmiana: 2 grudnia 2026</p>
-<p>MultiMonitor pokazuje obraz z Twoich kamer i steruje nimi przez sieć lokalną. Zbiera tak mało, jak się da.</p>
+<p>Ostatnia zmiana: 26 grudnia 2026</p>
+<p>MultiMonitor pokazuje obraz z Twoich kamer i steruje nimi przez sieć lokalną albo kabel USB; steruje też lampami. Zbiera tak mało, jak się da.</p>
 <h3>Co zostaje na urządzeniu</h3>
 <ul>
-<li>Zapisane kamery (nazwa, model, adres w sieci i identyfikator), ustawienia, zaimportowane pliki LUT i dziennik diagnostyczny działania aplikacji.</li>
-<li>Obraz z kamery trafia prosto do aplikacji i nigdzie nie jest zapisywany ani wysyłany.</li>
-<li>Nic z tego nie opuszcza urządzenia. Dziennik diagnostyczny wysyłasz tylko sam, jeśli zechcesz (np. e-mailem).</li>
+<li>Zapisane kamery (nazwa, model, adres w sieci i identyfikator) i lampy (z kluczami do sterowania nimi), wpisane hasła do kamer (w pęku kluczy urządzenia, używane tylko do logowania do danej kamery), ustawienia, zaimportowane pliki LUT, nagrania dźwięku, klatki wzorcowe i dziennik diagnostyczny działania aplikacji.</li>
+<li>Obraz z kamery trafia prosto do aplikacji. Jest zapisywany tylko wtedy, gdy zapiszesz zrzut klatki (w Zdjęciach) albo klatkę wzorcową (w aplikacji), a do nas trafia tylko, jeśli dołączysz zrzut ekranu do zgłoszenia problemu.</li>
+<li>Nic z tego nie opuszcza urządzenia, dopóki tego nie wyślesz: udostępniając dziennik diagnostyczny, przestrzeń albo nagranie lub wysyłając zgłoszenie problemu (patrz <a href="#problem-reports-pl">Zgłoszenia problemów</a>). Kopia może być w Twoich własnych kopiach zapasowych urządzenia.</li>
 </ul>
 <h3>Czego nie robimy</h3>
-<ul><li>Bez konta, bez reklam, bez analityki, bez śledzenia, bez sprzedaży danych.</li></ul>
+<ul><li>Bez zakładania konta u nas, bez reklam, bez analityki, bez śledzenia, bez sprzedaży danych.</li></ul>
 <h3>Zakupy</h3>
-<p>MultiMonitor Pro kupujesz przez App Store; płatność obsługuje Apple. Do potwierdzania i przywracania zakupów aplikacja używa usługi <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, która dostaje anonimowy identyfikator aplikacji i dane zakupu od Apple — bez imienia, e-maila ani karty.</p>
+<p>MultiMonitor Pro kupujesz przez App Store; płatność obsługuje Apple. Do potwierdzania i przywracania zakupów aplikacja używa usługi <a href="https://www.revenuecat.com/privacy">RevenueCat</a> i łączy się z nią przy każdym uruchomieniu, także w wersji darmowej. RevenueCat dostaje anonimowy identyfikator aplikacji, dane zakupu od Apple i dane techniczne: Twój adres IP, identyfikator, który Apple nadaje temu urządzeniu dla naszych aplikacji, jego model, system i języki, wersję aplikacji oraz kraj App Store — bez imienia, e-maila ani karty. Jeśli w Ustawieniach zalogujesz się przez Apple (na iPhonie i iPadzie nieobowiązkowo, żeby mieć Pro na wszystkich urządzeniach), RevenueCat zamiast anonimowego identyfikatora przechowuje z zakupami identyfikator, który Apple tworzy dla Ciebie w naszej aplikacji. Daty okresu próbnego zapisuje też pęk kluczy urządzenia i zostają tam po usunięciu aplikacji.</p>
 <h3>Na Macu</h3>
 <ul>
-<li><strong>Logowanie przez Apple</strong> zaczyna okres próbny i przechowuje zakup. Aplikacja nie prosi Apple o imię ani e-mail; dostaje tylko anonimowy identyfikator, który RevenueCat przechowuje razem z datą startu okresu próbnego i zakupem. Datę startu zapisuje też pęk kluczy Maca.</li>
+<li><strong>Logowanie przez Apple</strong> zaczyna okres próbny i przechowuje zakup. Aplikacja nie prosi Apple o imię ani e-mail; dostaje tylko identyfikator, który Apple tworzy dla Ciebie w naszej aplikacji, a RevenueCat przechowuje go razem z datą startu okresu próbnego i zakupem. Datę startu zapisuje też pęk kluczy Maca.</li>
 <li><strong>Płatność.</strong> Paddle, sprzedawca (Merchant of Record), zbiera to, czego wymaga płatność (np. e-mail, kraj i dane płatnicze), zgodnie z <a href="https://www.paddle.com/legal/privacy">polityką prywatności Paddle</a>. My dowiadujemy się tylko, że zakup się odbył.</li>
 <li><strong>Aktualizacje.</strong> Aplikacja pobiera z tej strony listę wersji; jak przy każdym żądaniu w sieci, serwer widzi Twój adres IP i wersję aplikacji.</li>
 <li><strong>Lampy i sterowanie.</strong> Lampy łączą się przez Bluetooth, a Companion i Stream Deck przez sieć lokalną; sparowane urządzenia zapisują się tylko na Twoim Macu.</li>
 </ul>
+<h3 id="problem-reports-pl">Zgłoszenia problemów</h3>
+<p>Gdy stukniesz <strong>Wyślij</strong> w „Zgłoś problem”, aplikacja wysyła nam zgłoszenie, żebyśmy mogli znaleźć i naprawić usterkę. Wcześniej nic nie wychodzi, a tekst i obraz zobaczysz w „Co zostanie wysłane”.</p>
+<ul>
+<li><strong>Co zawiera:</strong> Twój opis i rodzaj problemu; wersję i plan aplikacji; model, system i język urządzenia; kamerę lub lampę, której dotyczy (nazwa, model, identyfikator, adres w sieci lokalnej, stan, błędy); liczbę, modele i stany pozostałych kamer i lamp; oraz dziennik diagnostyczny: wszystko z ostatnich 30 minut (mogą tam być też nazwy, adresy lokalne i identyfikatory pozostałych kamer i lamp) i wpisy o tej kamerze lub lampie z najwyżej około dwóch ostatnich dni.</li>
+<li><strong>Zrzut ekranu (możesz go wyłączyć):</strong> pokazuje aplikację tak, jak była na ekranie, więc może zawierać obraz z kamer i widoczne na nim osoby. Nie zmieniamy go. Aplikacja nie robi zrzutu, gdy w polu hasła widać hasło.</li>
+<li><strong>Nazwy:</strong> nazwy nadane kamerom i lampom trafiają do zgłoszenia tak, jak zostały wpisane.</li>
+<li><strong>E-mail (nieobowiązkowy):</strong> tylko jeśli chcesz odpowiedzi. Używamy go wyłącznie w sprawie tego zgłoszenia.</li>
+<li><strong>Co usuwamy:</strong> przed podglądem aplikacja usuwa z tekstu rozpoznane hasła, klucze, nazwy sieci Wi-Fi, adresy e-mail i publiczne adresy IP. Robi to automatycznie i może coś przeoczyć, dlatego sprawdź podgląd.</li>
+</ul>
+<p><strong>Dokąd trafia.</strong> Zgłoszenie idzie szyfrowanym połączeniem na nasz serwer w Cloudflare i jest zapisywane w prywatnym repozytorium w GitHubie, z którego korzystamy tylko my. GitHub wysyła nam też e-mail z Twoim opisem i adresem do odpowiedzi. Obie firmy są z USA i mogą przetwarzać dane poza UE; obie uczestniczą w programie EU-U.S. Data Privacy Framework. Twój adres IP dociera do Cloudflare razem z żądaniem; nasz serwer używa go tylko do ograniczenia liczby zgłoszeń i nie zapisuje go w zgłoszeniu. Jeśli wybierzesz wysłanie mailem, zgłoszenie dotrze do nas jako zwykły e-mail.</p>
+<p><strong>Jak długo.</strong> Jeśli zgłoszenia nie da się dostarczyć (brak połączenia albo nasz serwer nie przyjmuje zgłoszeń), czeka ono na Twoim urządzeniu, poza kopiami zapasowymi. Gdy aplikacja jest otwarta, próbuje przez 14 dni; potem, gdy znów otworzysz „Zgłoś problem”, proponuje wysłanie mailem albo usunięcie, a 30 dni po stuknięciu Wyślij usuwa zgłoszenie sama albo, jeśli jest wtedy zamknięta, przy pierwszym otwarciu po tym czasie. Gdy wysyłasz zgłoszenie mailem, aplikacja tworzy tymczasowe kopie jego plików dla programu pocztowego. Na iPhonie i iPadzie usuwa je po zamknięciu okna maila, na Macu przy następnym zgłoszeniu mailem albo otwarciu aplikacji. Sam mail zostaje w Twoim programie pocztowym, dopóki go nie usuniesz. Zgłoszenia przechowujemy 180 dni; potem pliki i treść są usuwane automatycznie, co przy dużej liczbie zgłoszeń może potrwać nieco dłużej. Starsze wersje plików i treści, także z adresem do odpowiedzi, mogą zostać w historii zmian w GitHubie, a powiadomienia w naszej skrzynce, dopóki ich nie wyczyścimy.</p>
+<p><strong>Twoje prawa.</strong> Podstawą jest nasz prawnie uzasadniony interes: naprawa usterek i odpowiedź (art. 6 ust. 1 lit. f RODO). Aby zobaczyć lub usunąć zgłoszenie albo wnieść sprzeciw, napisz na <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a> i podaj przybliżony czas oraz kamerę lub lampę: bez adresu e-mail w zgłoszeniu nie wiemy, czyje ono jest. Możesz też złożyć skargę do Prezesa UODO. Administratora podajemy w sekcji Newsletter.</p>
 <h3>Sieć lokalna</h3>
-<p>iOS pyta o dostęp do sieci lokalnej, bo aplikacja łączy się bezpośrednio z kamerami. Aplikacja nie przeszukuje sieci sama z siebie: szuka kamer tylko po stuknięciu Dodaj kamerę, Połącz albo Szukaj.</p>
+<p>iOS pyta o dostęp do sieci lokalnej, bo aplikacja łączy się bezpośrednio z kamerami i lampami. Aplikacja przeszukuje sieć, gdy szukasz kamery lub lampy, na przykład po stuknięciu Dodaj kamerę, Połącz albo Szukaj. Gdy jest otwarta, szuka też sama zapisanej kamery lub lampy, która ma być połączona, a nie odpowiada pod ostatnim adresem.</p>
+<h3>Inne uprawnienia na iPhonie i iPadzie</h3>
+<ul>
+<li><strong>Bluetooth:</strong> do wyszukiwania lamp i sterowania nimi.</li>
+<li><strong>Mikrofon:</strong> do pokazywania poziomu dźwięku, odsłuchu w słuchawkach i nagrywania do plików na urządzeniu, tylko gdy je włączysz.</li>
+<li><strong>Aparat:</strong> tylko do sterowania kamerą podłączoną kablem USB; aplikacja nie używa aparatu tego urządzenia.</li>
+<li><strong>Zdjęcia:</strong> tylko do zapisywania zrzutów klatek.</li>
+</ul>
 <h3>Dzieci</h3>
 <p>Aplikacja nie jest skierowana do dzieci i świadomie nie zbiera od nich żadnych danych.</p>
 <h3 id="newsletter-pl">Newsletter</h3>
-<p>Jeśli zapiszesz się na <a href="../newsletter/#pl">stronie newslettera</a>, przechowujemy Twój adres e-mail, wybrane tematy (wersja na Maca, duże aktualizacje), język strony i źródło zapisu (np. post na Facebooku), żeby wysyłać Ci informacje o MultiMonitorze. Sama aplikacja nigdy nie pyta o e-mail.</p>
+<p>Jeśli zapiszesz się na <a href="../newsletter/#pl">stronie newslettera</a>, przechowujemy Twój adres e-mail, wybrane tematy (wersja na Maca, duże aktualizacje), język strony i źródło zapisu (np. post na Facebooku), żeby wysyłać Ci informacje o MultiMonitorze. Aplikacja pyta o e-mail tylko w zgłoszeniu problemu; jest nieobowiązkowy i nie trafia do newslettera.</p>
 <ul>
 <li><strong>Administrator:</strong> Dawid Nowak, ul. Chabrowa 75, 44-141 Gliwice, NIP 9691650862, <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a>.</li>
 <li><strong>Podstawa:</strong> Twoja zgoda (art. 6 ust. 1 lit. a RODO), wyrażona zaznaczeniem pola zgody przy zapisie. Dane przechowujemy do czasu wypisania się.</li>
@@ -82,31 +120,50 @@
 
 <h1 id="de" lang="de">Datenschutzerklärung</h1>
 <div lang="de">
-<p>Zuletzt aktualisiert: 2. Dezember 2026</p>
-<p>MultiMonitor zeigt das Bild deiner Kameras und steuert sie über dein lokales Netzwerk. Wir haben die App so gebaut, dass sie so wenig wie möglich erfasst.</p>
+<p>Zuletzt aktualisiert: 26. Dezember 2026</p>
+<p>MultiMonitor zeigt das Bild deiner Kameras und steuert sie über dein lokales Netzwerk oder ein USB-Kabel; außerdem steuert die App Leuchten. Wir haben die App so gebaut, dass sie so wenig wie möglich erfasst.</p>
 <h3>Was auf deinem Gerät bleibt</h3>
 <ul>
-<li>Deine gespeicherten Kameras (Name, Modell, Netzwerkadresse und Kennung), deine Einstellungen, die von dir importierten LUT-Dateien und ein Diagnoseprotokoll dessen, was die App getan hat.</li>
-<li>Das Livebild geht direkt von der Kamera an die App und wird nirgends gespeichert oder hingesendet.</li>
-<li>Nichts davon verlässt dein Gerät. Das Diagnoseprotokoll wird nur gesendet, wenn du es selbst teilst (zum Beispiel per E-Mail).</li>
+<li>Deine gespeicherten Kameras (Name, Modell, Netzwerkadresse und Kennung) und Leuchten (mit den Schlüsseln zu ihrer Steuerung), die von dir eingegebenen Kamera-Passwörter (im Schlüsselbund des Geräts, nur für die Anmeldung an dieser Kamera), deine Einstellungen, die von dir importierten LUT-Dateien, deine Tonaufnahmen, deine Referenzbilder und ein Diagnoseprotokoll dessen, was die App getan hat.</li>
+<li>Das Livebild geht direkt von der Kamera an die App. Es wird nur gespeichert, wenn du einen Schnappschuss (in Fotos) oder ein Referenzbild (in der App) sicherst, und es erreicht uns nur, wenn du einer Problemmeldung einen Screenshot anhängst.</li>
+<li>Nichts davon verlässt dein Gerät, solange du es nicht selbst sendest: wenn du das Diagnoseprotokoll, ein Setup oder eine Aufnahme teilst oder ein Problem meldest (siehe <a href="#problem-reports-de">Problemmeldungen</a>). Deine eigenen Geräte-Backups können eine Kopie enthalten.</li>
 </ul>
 <h3>Was wir nicht tun</h3>
-<ul><li>Kein Konto, keine Werbung, keine Analyse, kein Tracking, kein Verkauf von Daten.</li></ul>
+<ul><li>Kein Konto bei uns, keine Werbung, keine Analyse, kein Tracking, kein Verkauf von Daten.</li></ul>
 <h3>Käufe</h3>
-<p>MultiMonitor Pro wird über den App Store von Apple gekauft; die Zahlung wickelt Apple ab. Zum Bestätigen und Wiederherstellen von Käufen nutzt die App <a href="https://www.revenuecat.com/privacy">RevenueCat</a>. RevenueCat erhält eine anonyme App-Nutzer-ID und die Kaufdaten von Apple – keinen Namen, keine E-Mail-Adresse und keine Zahlungskarte.</p>
+<p>MultiMonitor Pro wird über den App Store von Apple gekauft; die Zahlung wickelt Apple ab. Zum Bestätigen und Wiederherstellen von Käufen nutzt die App <a href="https://www.revenuecat.com/privacy">RevenueCat</a> und kontaktiert den Dienst bei jedem Start, auch in der kostenlosen Version. RevenueCat erhält eine anonyme App-Nutzer-ID, die Kaufdaten von Apple und technische Daten: deine IP-Adresse, eine Kennung, die Apple diesem Gerät für unsere Apps gibt, dessen Modell, System und Sprachen, die App-Version und das Land deines App Store – keinen Namen, keine E-Mail-Adresse und keine Zahlungskarte. Wenn du dich in den Einstellungen mit Apple anmeldest (auf iPhone und iPad freiwillig, um Pro auf all deinen Geräten zu nutzen), speichert RevenueCat statt der anonymen ID eine Kennung, die Apple für dich in unserer App erstellt, zusammen mit deinen Käufen. Die Daten eines Testzeitraums liegen außerdem im Schlüsselbund des Geräts und bleiben dort, wenn du die App löschst.</p>
 <h3>Auf dem Mac</h3>
 <ul>
-<li><strong>„Mit Apple anmelden“</strong> startet den Testzeitraum und bewahrt deinen Kauf. Die App fragt Apple weder nach Namen noch nach E-Mail; sie erhält nur eine anonyme Kennung, die RevenueCat zusammen mit dem Beginn des Testzeitraums und deinem Kauf speichert. Der Beginn des Testzeitraums liegt außerdem im Schlüsselbund des Mac.</li>
+<li><strong>„Mit Apple anmelden“</strong> startet den Testzeitraum und bewahrt deinen Kauf. Die App fragt Apple weder nach Namen noch nach E-Mail; sie erhält nur eine Kennung, die Apple für dich in unserer App erstellt und die RevenueCat zusammen mit dem Beginn des Testzeitraums und deinem Kauf speichert. Der Beginn des Testzeitraums liegt außerdem im Schlüsselbund des Mac.</li>
 <li><strong>Bezahlen.</strong> Paddle als Merchant of Record erhebt, was eine Zahlung braucht (etwa E-Mail, Land und Zahlungsdaten), nach der <a href="https://www.paddle.com/legal/privacy">Datenschutzerklärung von Paddle</a>. Wir erfahren nur, dass der Kauf stattgefunden hat.</li>
 <li><strong>Updates.</strong> Die App lädt die Liste der Versionen von dieser Website; wie bei jeder Webanfrage sieht der Server deine IP-Adresse und die App-Version.</li>
 <li><strong>Leuchten und Steuerung.</strong> Leuchten verbinden sich über Bluetooth, Companion und Stream Deck über dein lokales Netzwerk; gekoppelte Geräte werden nur auf deinem Mac gespeichert.</li>
 </ul>
+<h3 id="problem-reports-de">Problemmeldungen</h3>
+<p>Wenn du in „Problem melden“ auf <strong>Senden</strong> tippst, schickt uns die App eine Meldung, damit wir den Fehler finden und beheben können. Vorher wird nichts gesendet; Text und Bild siehst du unter „Was gesendet wird“.</p>
+<ul>
+<li><strong>Inhalt:</strong> deine Beschreibung und die Art des Problems; Version und Plan der App; Modell, System und Sprache deines Geräts; die betroffene Kamera oder Leuchte (Name, Modell, Kennung, Adresse im lokalen Netzwerk, Zustand, Fehler); Anzahl, Modelle und Zustände der übrigen Kameras und Leuchten; und das Diagnoseprotokoll: alles aus den letzten 30 Minuten (das kann auch Namen, lokale Adressen und Kennungen der übrigen Kameras und Leuchten enthalten) sowie die Einträge zu dieser Kamera oder Leuchte aus bis zu etwa zwei Tagen.</li>
+<li><strong>Screenshot (abschaltbar):</strong> Er zeigt die App, wie sie auf dem Bildschirm war, also möglicherweise auch das Bild deiner Kameras und Personen darauf. Wir bearbeiten ihn nicht. Solange in einem Passwortfeld ein Passwort sichtbar ist, macht die App keinen Screenshot.</li>
+<li><strong>Namen:</strong> Die Namen, die du Kameras und Leuchten gegeben hast, sind so enthalten, wie du sie eingegeben hast.</li>
+<li><strong>E-Mail (freiwillig):</strong> nur wenn du eine Antwort möchtest. Wir nutzen sie nur für diese Meldung.</li>
+<li><strong>Was entfernt wird:</strong> Vor der Vorschau entfernt die App erkannte Passwörter, Schlüssel, WLAN-Namen, E-Mail-Adressen und öffentliche IP-Adressen aus dem Text. Das geschieht automatisch, dabei kann etwas übersehen werden; bitte prüfe deshalb die Vorschau.</li>
+</ul>
+<p><strong>Wohin sie geht.</strong> Die Meldung wird verschlüsselt an unseren Server bei Cloudflare übertragen und in einem privaten Repository bei GitHub gespeichert, das nur wir nutzen. GitHub schickt uns außerdem eine E-Mail mit deiner Beschreibung und Antwortadresse. Beide sind US-Unternehmen und können Daten außerhalb der EU verarbeiten; beide nehmen am EU-U.S. Data Privacy Framework teil. Deine IP-Adresse erreicht Cloudflare mit der Anfrage; unser Server nutzt sie nur, um die Zahl der Meldungen zu begrenzen, und speichert sie nicht mit der Meldung. Wählst du den Versand per E-Mail, erreicht uns die Meldung als gewöhnliche E-Mail.</p>
+<p><strong>Wie lange.</strong> Kann eine Meldung nicht zugestellt werden (keine Verbindung, oder unser Server nimmt keine Meldungen an), wartet sie auf deinem Gerät, außerhalb deiner Backups. Solange die App geöffnet ist, versucht sie es 14 Tage lang; danach bietet sie beim nächsten Öffnen von „Problem melden“ an, die Meldung per E-Mail zu senden oder zu löschen, und 30 Tage nach dem Tippen auf Senden löscht sie die Meldung selbst oder, wenn sie dann geschlossen ist, beim ersten Öffnen danach. Sendest du eine Meldung per E-Mail, legt die App vorübergehende Kopien der Dateien für dein Mailprogramm an. Auf iPhone und iPad löscht sie diese, wenn das Mailfenster geschlossen wird, auf dem Mac bei der nächsten Meldung per E-Mail oder beim nächsten Öffnen der App. Die E-Mail selbst bleibt in deinem Mailprogramm, bis du sie löschst. Wir bewahren Meldungen 180 Tage auf; danach werden Dateien und Text automatisch entfernt, was bei vielen Meldungen etwas länger dauern kann. Ältere Fassungen der Dateien und des Textes, auch mit deiner Antwortadresse, können im Änderungsverlauf bei GitHub und Benachrichtigungen in unserem Postfach bleiben, bis wir sie löschen.</p>
+<p><strong>Deine Rechte.</strong> Rechtsgrundlage ist unser berechtigtes Interesse, Fehler zu beheben und dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO). Um eine Meldung einzusehen oder löschen zu lassen oder um der Verarbeitung zu widersprechen, schreib an <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a> und nenne die ungefähre Zeit und die Kamera oder Leuchte: Ohne E-Mail-Adresse in der Meldung wissen wir nicht, von wem sie ist. Du kannst dich auch bei einer Datenschutzaufsichtsbehörde beschweren. Den Verantwortlichen nennen wir unter Newsletter.</p>
 <h3>Lokales Netzwerk</h3>
-<p>iOS fragt nach dem Zugriff auf das lokale Netzwerk, weil die App direkt mit den Kameras kommuniziert. Die App durchsucht das Netzwerk nicht von sich aus: Sie sucht nur dann nach Kameras, wenn du auf „Kamera hinzufügen“, „Verbinden“ oder „Suchen“ tippst.</p>
+<p>iOS fragt nach dem Zugriff auf das lokale Netzwerk, weil die App direkt mit deinen Kameras und Leuchten kommuniziert. Die App durchsucht das Netzwerk, wenn du nach einer Kamera oder Leuchte suchst, zum Beispiel mit „Kamera hinzufügen“, „Verbinden“ oder „Suchen“. Solange sie geöffnet ist, sucht sie auch von sich aus nach einer gespeicherten Kamera oder Leuchte, die verbunden sein soll, aber unter ihrer letzten Adresse nicht antwortet.</p>
+<h3>Weitere Berechtigungen auf iPhone und iPad</h3>
+<ul>
+<li><strong>Bluetooth:</strong> um Leuchten zu finden und zu steuern.</li>
+<li><strong>Mikrofon:</strong> um den Tonpegel anzuzeigen, den Ton auf deinen Kopfhörern wiederzugeben und ihn, nur wenn du es startest, in Dateien auf deinem Gerät aufzunehmen.</li>
+<li><strong>Kamera:</strong> nur um eine per USB-Kabel verbundene Kamera zu steuern; die App nutzt nicht die Kamera dieses Geräts.</li>
+<li><strong>Fotos:</strong> nur um deine Schnappschüsse zu sichern.</li>
+</ul>
 <h3>Kinder</h3>
 <p>Die App richtet sich nicht an Kinder und erfasst wissentlich keine Daten von ihnen.</p>
 <h3 id="newsletter-de">Newsletter</h3>
-<p>Wenn du dich auf unserer <a href="../newsletter/#de">Newsletter-Seite</a> einträgst, speichern wir deine E-Mail-Adresse, die gewählten Themen (Mac-Version, große Updates), die Sprache der Seite und woher du kamst (zum Beispiel ein Facebook-Beitrag), um dir Neuigkeiten zu MultiMonitor zu schicken. Die App selbst fragt nie nach deiner E-Mail-Adresse.</p>
+<p>Wenn du dich auf unserer <a href="../newsletter/#de">Newsletter-Seite</a> einträgst, speichern wir deine E-Mail-Adresse, die gewählten Themen (Mac-Version, große Updates), die Sprache der Seite und woher du kamst (zum Beispiel ein Facebook-Beitrag), um dir Neuigkeiten zu MultiMonitor zu schicken. Die App fragt nur in einer Problemmeldung nach einer E-Mail-Adresse; die Angabe ist freiwillig und wird nie für den Newsletter genutzt.</p>
 <ul>
 <li><strong>Verantwortlicher:</strong> Dawid Nowak, ul. Chabrowa 75, 44-141 Gliwice, Polen, Steuer-Nr. (NIP) 9691650862, <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a>.</li>
 <li><strong>Rechtsgrundlage:</strong> deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), erteilt durch das Ankreuzen des Einwilligungsfelds bei der Anmeldung. Wir speichern die Daten, bis du dich abmeldest.</li>
@@ -119,31 +176,50 @@
 
 <h1 id="es" lang="es">Política de privacidad</h1>
 <div lang="es">
-<p>Última actualización: 2 de diciembre de 2026</p>
-<p>MultiMonitor muestra la imagen de tus cámaras y las controla a través de tu red local. La hemos creado para que recopile lo mínimo posible.</p>
+<p>Última actualización: 26 de diciembre de 2026</p>
+<p>MultiMonitor muestra la imagen de tus cámaras y las controla a través de tu red local o de un cable USB; también controla luces. La hemos creado para que recopile lo mínimo posible.</p>
 <h3>Lo que se queda en tu dispositivo</h3>
 <ul>
-<li>Tus cámaras guardadas (nombre, modelo, dirección de red e identificador), tus ajustes, los archivos LUT que importas y un registro de diagnóstico de lo que ha hecho la app.</li>
-<li>La imagen en directo va directamente de la cámara a la app y nunca se guarda ni se envía a ninguna parte.</li>
-<li>Nada de esto sale de tu dispositivo. El registro de diagnóstico solo se envía si tú decides compartirlo (por ejemplo, por correo electrónico).</li>
+<li>Tus cámaras guardadas (nombre, modelo, dirección de red e identificador) y luces (con las claves para controlarlas), las contraseñas de cámara que introduces (en el llavero del dispositivo, solo para iniciar sesión en esa cámara), tus ajustes, los archivos LUT que importas, el audio que grabas, tus fotogramas de referencia y un registro de diagnóstico de lo que ha hecho la app.</li>
+<li>La imagen en directo va directamente de la cámara a la app. Solo se guarda cuando guardas una captura (en Fotos) o un fotograma de referencia (en la app), y solo nos llega si adjuntas una captura de pantalla a un informe de problema.</li>
+<li>Nada de esto sale de tu dispositivo si no lo envías tú: al compartir el registro de diagnóstico, un setup o una grabación, o al informar de un problema (consulta <a href="#problem-reports-es">Informes de problemas</a>). Tus propias copias de seguridad del dispositivo pueden contener una copia.</li>
 </ul>
 <h3>Lo que no hacemos</h3>
-<ul><li>Sin cuenta, sin publicidad, sin analítica, sin seguimiento y sin venta de datos.</li></ul>
+<ul><li>Sin cuenta con nosotros, sin publicidad, sin analítica, sin seguimiento y sin venta de datos.</li></ul>
 <h3>Compras</h3>
-<p>MultiMonitor Pro se compra a través del App Store de Apple; Apple gestiona el pago. Para confirmar y restaurar las compras, la app utiliza <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, que recibe de Apple un ID de usuario anónimo de la app y los datos de la compra, sin nombre, correo electrónico ni tarjeta de pago.</p>
+<p>MultiMonitor Pro se compra a través del App Store de Apple; Apple gestiona el pago. Para confirmar y restaurar las compras, la app utiliza <a href="https://www.revenuecat.com/privacy">RevenueCat</a> y se conecta a este servicio cada vez que se abre, también en la versión gratuita. RevenueCat recibe un ID de usuario anónimo de la app, los datos de la compra que facilita Apple y datos técnicos: tu dirección IP, un identificador que Apple da a este dispositivo para nuestras apps, su modelo, sistema e idiomas, la versión de la app y el país de tu App Store, sin nombre, correo electrónico ni tarjeta de pago. Si inicias sesión con Apple en Ajustes (opcional en el iPhone y el iPad, para usar Pro en todos tus dispositivos), RevenueCat guarda con tus compras, en lugar del ID anónimo, un identificador que Apple crea para ti en nuestra app. Las fechas de la prueba también se guardan en el llavero del dispositivo y permanecen allí si eliminas la app.</p>
 <h3>En el Mac</h3>
 <ul>
-<li><strong>Iniciar sesión con Apple</strong> empieza la prueba y conserva tu compra. La app no pide a Apple ni nombre ni correo; solo recibe un identificador anónimo, que RevenueCat guarda junto con el inicio de la prueba y tu compra. El inicio de la prueba también se guarda en el llavero del Mac.</li>
+<li><strong>Iniciar sesión con Apple</strong> empieza la prueba y conserva tu compra. La app no pide a Apple ni nombre ni correo; solo recibe un identificador que Apple crea para ti en nuestra app y que RevenueCat guarda junto con el inicio de la prueba y tu compra. El inicio de la prueba también se guarda en el llavero del Mac.</li>
 <li><strong>Pago.</strong> Paddle, el Merchant of Record, recoge lo que necesita un pago (como tu correo, país y datos de pago) según el <a href="https://www.paddle.com/legal/privacy">aviso de privacidad de Paddle</a>. Nosotros solo sabemos que la compra se hizo.</li>
 <li><strong>Actualizaciones.</strong> La app descarga de este sitio la lista de versiones; como cualquier petición web, el servidor ve tu dirección IP y la versión de la app.</li>
 <li><strong>Luces y control.</strong> Las luces se conectan por Bluetooth, y Companion o Stream Deck por tu red local; los dispositivos emparejados se guardan solo en tu Mac.</li>
 </ul>
+<h3 id="problem-reports-es">Informes de problemas</h3>
+<p>Cuando tocas <strong>Enviar</strong> en «Informar de un problema», la app nos envía un informe para que podamos encontrar y corregir el fallo. Antes no se envía nada, y puedes ver el texto y la imagen en «Qué se enviará».</p>
+<ul>
+<li><strong>Qué contiene:</strong> tu descripción y el tipo de problema; la versión y el plan de la app; el modelo, el sistema y el idioma de tu dispositivo; la cámara o luz afectada (nombre, modelo, identificador, dirección en tu red local, estado, errores); el número, los modelos y los estados de las demás cámaras y luces; y el registro de diagnóstico: todo lo de los últimos 30 minutos (puede incluir también los nombres, las direcciones locales y los identificadores de las demás cámaras y luces) y las entradas sobre esa cámara o luz de hasta unos dos días.</li>
+<li><strong>Captura de pantalla (puedes desactivarla):</strong> muestra la app tal como estaba en tu pantalla, así que puede incluir la imagen de tus cámaras y a las personas que aparezcan. No la modificamos. La app no hace ninguna captura mientras se ve una contraseña en un campo de contraseña.</li>
+<li><strong>Nombres:</strong> los nombres que pusiste a tus cámaras y luces se incluyen tal como los escribiste.</li>
+<li><strong>E-mail (opcional):</strong> solo si quieres una respuesta. Lo usamos únicamente para ese informe.</li>
+<li><strong>Qué se elimina:</strong> antes de la vista previa, la app elimina del texto las contraseñas, claves, nombres de redes Wi-Fi, direcciones de e-mail y direcciones IP públicas que reconoce. Es automático y puede pasar algo por alto, así que revisa la vista previa.</li>
+</ul>
+<p><strong>Adónde va.</strong> El informe viaja cifrado a nuestro servidor en Cloudflare y se guarda en un repositorio privado de GitHub que solo usamos nosotros. GitHub también nos envía un e-mail con tu descripción y tu dirección de respuesta. Ambas son empresas de EE. UU. y pueden tratar datos fuera de la UE; ambas participan en el EU-U.S. Data Privacy Framework. Tu dirección IP llega a Cloudflare con la petición; nuestro servidor la usa solo para limitar el número de informes y no la guarda con el informe. Si eliges enviarlo por e-mail, nos llega como un correo normal.</p>
+<p><strong>Cuánto tiempo.</strong> Si un informe no se puede entregar (no hay conexión o nuestro servidor no acepta informes), espera en tu dispositivo, fuera de tus copias de seguridad. Mientras está abierta, la app lo intenta durante 14 días; después, cuando vuelvas a abrir «Informar de un problema», te ofrece enviarlo por correo o eliminarlo, y lo elimina ella misma 30 días después de que tocaras Enviar o, si entonces está cerrada, la primera vez que la abras después. Si envías un informe por e-mail, la app crea copias temporales de sus archivos para tu app de correo. En el iPhone y el iPad las elimina al cerrar la ventana del correo; en el Mac, la próxima vez que envíes un informe por e-mail o abras la app. El e-mail en sí permanece en tu app de correo hasta que lo borres. Conservamos los informes 180 días; después, los archivos y el texto se eliminan automáticamente, lo que puede tardar algo más si hay muchos. Pueden quedar versiones anteriores de los archivos y del texto, también con tu dirección de respuesta, en el historial de cambios de GitHub, y avisos en nuestro buzón, hasta que los borremos.</p>
+<p><strong>Tus derechos.</strong> La base jurídica es nuestro interés legítimo en corregir fallos y responderte (art. 6.1.f RGPD). Para ver o eliminar un informe, u oponerte, escribe a <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a> e indica la fecha y la hora aproximadas y la cámara o luz: sin un e-mail en el informe no podemos saber de quién es. También puedes reclamar ante una autoridad de protección de datos. El responsable figura en el apartado Newsletter.</p>
 <h3>Red local</h3>
-<p>iOS pide acceso a la red local porque la app se comunica directamente con las cámaras. La app no explora la red por su cuenta: solo busca cámaras cuando tocas «Añadir cámara», «Conectar» o «Buscar».</p>
+<p>iOS pide acceso a la red local porque la app se comunica directamente con tus cámaras y luces. La app busca en la red cuando buscas una cámara o una luz, por ejemplo con «Añadir cámara», «Conectar» o «Buscar». Mientras está abierta, también busca por su cuenta una cámara o luz guardada que debería estar conectada y no responde en su última dirección.</p>
+<h3>Otros permisos en el iPhone y el iPad</h3>
+<ul>
+<li><strong>Bluetooth:</strong> para encontrar y controlar luces.</li>
+<li><strong>Micrófono:</strong> para mostrar el nivel del sonido, reproducirlo en tus auriculares y, solo cuando tú lo inicias, grabarlo en archivos en tu dispositivo.</li>
+<li><strong>Cámara:</strong> solo para controlar una cámara conectada con un cable USB; la app no usa la cámara de este dispositivo.</li>
+<li><strong>Fotos:</strong> solo para guardar las capturas que haces.</li>
+</ul>
 <h3>Menores</h3>
 <p>La app no está dirigida a menores y no recopila conscientemente ningún dato de ellos.</p>
 <h3 id="newsletter-es">Newsletter</h3>
-<p>Si te suscribes en nuestra <a href="../newsletter/#es">página del newsletter</a>, guardamos tu e-mail, los temas que elegiste (versión para Mac, grandes actualizaciones), el idioma de la página y de dónde llegaste (por ejemplo, una publicación de Facebook), para enviarte novedades de MultiMonitor. La app nunca te pide el e-mail.</p>
+<p>Si te suscribes en nuestra <a href="../newsletter/#es">página del newsletter</a>, guardamos tu e-mail, los temas que elegiste (versión para Mac, grandes actualizaciones), el idioma de la página y de dónde llegaste (por ejemplo, una publicación de Facebook), para enviarte novedades de MultiMonitor. La app solo pide un e-mail al informar de un problema; es opcional y nunca se usa para el newsletter.</p>
 <ul>
 <li><strong>Responsable:</strong> Dawid Nowak, ul. Chabrowa 75, 44-141 Gliwice, Polonia, NIF (NIP) 9691650862, <a href="mailto:nowakproduction+multimonitor@gmail.com">nowakproduction+multimonitor@gmail.com</a>.</li>
 <li><strong>Base jurídica:</strong> tu consentimiento (art. 6.1.a RGPD), otorgado al marcar la casilla de consentimiento al suscribirte. Guardamos los datos hasta que te des de baja.</li>
